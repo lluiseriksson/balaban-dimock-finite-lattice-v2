@@ -1,0 +1,97 @@
+{
+  "zero_float_ast_audit": {
+    "files_checked": [
+      "verify_zero_float.py",
+      "test_balaban_dimock_structure.py"
+    ],
+    "violations": 0,
+    "status": "PASS"
+  },
+  "suite_1_small_large_polymer_partition": {
+    "status": "PASS",
+    "symbolic_expansion_n": 4,
+    "grid_subsets_factorized": 64,
+    "polymer_Z_P5": "5993/2520",
+    "bonferroni_sandwich": [
+      "641/2520",
+      "4/9",
+      "7171/15120"
+    ]
+  },
+  "suite_2_discrete_cube_oscillation_and_poincare": {
+    "status": "PASS",
+    "ramp_checks": 12,
+    "P2_gap": "2",
+    "P3_gap": "1",
+    "P4_gap_bracket": [
+      "7/12",
+      "10/17"
+    ],
+    "P4_counterexample_diff": "-28/4913",
+    "cube_gaps": {
+      "Q_2_2": "2",
+      "Q_2_3": "2",
+      "Q_3_2": "1"
+    }
+  },
+  "suite_3_axial_gauge_abelian_and_su2": {
+    "status": "PASS",
+    "abelian_2D_grid": [
+      3,
+      3
+    ],
+    "abelian_3D_grid": [
+      2,
+      2,
+      2
+    ],
+    "su2_rational_grid": [
+      2,
+      2
+    ],
+    "su2_pmax_dist_sq": "284/105"
+  },
+  "suite_4_peierls_animals_and_dichotomies": {
+    "status": "PASS",
+    "rooted_animals": {
+      "d1": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "d2": {
+        "1": 1,
+        "2": 4,
+        "3": 18,
+        "4": 76
+      },
+      "d3": {
+        "1": 1,
+        "2": 6,
+        "3": 45,
+        "4": 344
+      },
+      "d4": {
+        "1": 1,
+        "2": 8,
+        "3": 84
+      }
+    },
+    "d4_n3_verified": 84,
+    "peierls_4D_r": "512/545",
+    "peierls_4D_ceiling": "512/33",
+    "beta_LF_100_lb": "96/101"
+  },
+  "suite_5_sharp_obstructions": {
+    "status": "PASS",
+    "pure_gauge_spike_M": "1000",
+    "entropy_breakdown_q_quarter_N20": "5",
+    "entropy_breakdown_q_third_N10": "1048576/177147",
+    "uv_ir_ratio_N8": [
+      "1",
+      "1/4294967296"
+    ]
+  }
+}

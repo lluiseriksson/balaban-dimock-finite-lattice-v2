@@ -1,0 +1,1734 @@
+AIRR.SCIENCE · ARR-2026-5FCQWZC9RM9TF9DV v2 [Mathematical Physics] 12 Dec 2026
+
+Finite-Lattice Balaban–Dimock Structural Mechanics:
+Exact Small-/Large-Field Polymer Partitions,
+Axial-Gauge Spanning-Tree Oscillation Bounds,
+Discrete Cube Poincaré Constants, and
+Peierls–Entropy Threshold Obstructions
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+December 12, 2026
+Version 2 — Record ARR-2026-5FCQWZC9RM9TF9DV
+
+Abstract
+We present a complete, self-contained, and formally verified Version 2 reconstruction
+of Record ARR-2026-5FCQWZC9RM9TF9DV, isolating and proving from first principles the
+genuine finite-lattice mathematical core of the Balaban–Dimock structural package for lattice
+Yang–Mills theory while explicitly retracting all unproved continuum, infinite-volume, or
+unconditional ultraviolet-discharge assertions from Version 1. Over an arbitrary linearly
+ordered field K (instantiated concretely by Q and R) and arbitrary abstract gauge groups
+(G, ·, 1, inv) equipped with a bi-invariant metric, we establish five formally mechanized pillars:
+1. Exact Small-/Large-Field Partition
+of Unity and
+Representation: exact
+Q
+P Polymer
+ℓ s
+χ
+χ
+product-to-subset expansion b∈B (sb + ℓb ) =
+,
+Boolean partition orc
+Ω⊆B Ω Ω
+thogonality and idempotence, exact connected-component factorization for both blockmultiplicative weights and symmetric edge-local pair interactions on arbitrary finite
+graphs (zero cross-component leakage), Gruber–Kunz one-polymer recursion, alternating Mayer spanning-subgraph expansion, first- and second-order Bonferroni envelopes,
+and exact Balaban–Dimock R-operation normalization invariance.
+2. Sharpened Finite-Cube Oscillation and Dimension-Independent Discrete L2 Poincaré
+Constants: a factor-2 sharpened block-averaging oscillation bound maxx∈QL,d |A(x) −
+Ā| ≤ d(L−1)
+maxe |∇e A| with exact linear-ramp attainment; exact discrete L2 path
+2
+Poincaré constants CP (P2 ) = 12 and CP (P3 ) = 1; a square-root-free algebraic spectral
+√
+characterization of the irrational
+gap λ1 (P4 ) = 2 − 2 purely over K (with exact
+√
+7
+2
+rational bracket 12
+< 2 − 2 < 10
+17 ); a sharp general-L bound CP (PL ) ≤ L /8; and a
+Cartesian-product tensorization theorem proving that CP (QL,d ) = CP (PL ) is strictly
+independent of dimension d ≥ 1.
+3. Axial-Gauge Spanning-Tree Reconstruction and Coercivity (Abelian and Non-Abelian):
+exact 2D/3D gauge invariance of plaquette curvatures, the exact 3D discrete Bianchi
+identity, constructive complete axial spanning-tree gauge fixing reconstructing every nontree link as an exact sum of enclosed plaquettes with sharp ℓ∞ coercivity (d − 1)(L − 1)
+(attained identically) and exact 2D ℓ2 coercivity m2 (m22 +1) , lifted directly to non-abelian
+group holonomies over arbitrary gauge groups G (including SU(Nc )).
+4. Exact Lattice-Animal Combinatorics, Rational Peierls Thresholds, and Dichotomies:
+exact closed-form rooted 3-site animal counts ad (3) = 3d(2d − 1) (proving a4 (3) =
+84 and formally refuting Version 1’s illustrative 86), constructive monotone-animal
+injection ad (k + 1) ≥ dk , Klarner DFS spanning-tree upper envelope (8d)k ≤ ((2d)3 )k ,
+algebraic rational Peierls contraction thresholds via quadratic exponential envelopes
+
+1
+
+(1 + x + x2 /2 > C), and exact formalization of Version 1’s βLF and (M 3) summability
+dichotomies.
+5. Sharp Structural Obstructions: abelian and non-abelian pure-gauge oscillation obstructions proving that no gauge-unfixed curvature-to-link constant can exist (while axial
+gauge fixing annihilates every pure-gauge spike identically), entropy-dominated breakdown divergence whenever dq ≥ 1 (linear at q = 1/d, exponential for q > 1/d), and the
+UV-vs.-IR direction-of-limit asymmetry together with harmonic continuum-direction
+divergence.
+All 66 headline theorems are verified in standalone zero-Mathlib Lean 4.36.0 (-Dwarnin
+gAsError=true, 0 sorry, standard axioms only), mirrored 1:1 by an AST-audited zerofloat SymPy/pytest suite (5/5 suites, 7/7 pytest-Werror, including exact rational SU(2)
+quaternion holonomies and brute-force BFS lattice-animal enumeration) in the public MIT
+repository lluiseriksson/balaban-dimock-finite-lattice-v2 (tag v1.0.0).
+
+Contents
+1 Introduction, Retraction Ledger, and Formalization Boundary
+1.1 Context and Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2 Explicit Retraction and Correction of Version 1 . . . . . . . . . . . . . . . . . . .
+1.3 Zero-Overlap Differentiation from Companion Records . . . . . . . . . . . . . . .
+
+3
+3
+3
+4
+
+2 Exact Small-/Large-Field Partition of Unity and Connected-Polymer Representation
+2.1 Small-/Large-Field Sector Algebra . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Exact Connected-Component Factorization . . . . . . . . . . . . . . . . . . . . .
+2.3 Hard-Core Polymer Gas, Mayer Expansion, and R-Operation Stability . . . . . .
+
+4
+4
+6
+6
+
+3 Finite-Cube Discrete Oscillation, Averaging, and Dimension-Independent
+Poincaré Constants
+7
+3.1 Factor-2 Sharpened Cube Block-Averaging Oscillation . . . . . . . . . . . . . . . 7
+3.2 Exact Discrete L2 Path Poincaré Constants (L = 2, 3, 4 and General L) . . . . . 8
+3.3 Cartesian-Product Tensorization and Dimension-Independent Cube Poincaré . . 9
+4 Axial-Gauge Spanning-Tree Reconstruction and Curvature-to-Link Coercivity 10
+4.1 2D and 3D Abelian Axial-Gauge Coercivity and Bianchi Identity . . . . . . . . . 10
+4.2 Exact Non-Abelian Group Holonomy Axial-Gauge Coercivity . . . . . . . . . . . 11
+5 Lattice-Animal Combinatorics, Rational Peierls Thresholds, and Version 1
+Dichotomies
+12
+5.1 Exact Lattice-Animal Enumeration and Constructive Bounds . . . . . . . . . . . 12
+5.2 Exact Rational Peierls Thresholds and Version 1 Dichotomies . . . . . . . . . . . 13
+6 Sharp Structural Obstructions and End-to-End Finite-Lattice Synthesis
+6.1 Obstruction 1: Pure-Gauge Oscillation Obstruction . . . . . . . . . . . . . . . . .
+6.2 Obstruction 2: Entropy-Dominated Breakdown and UV-vs.-IR Asymmetry . . .
+6.3 End-to-End Finite-Lattice Synthesis . . . . . . . . . . . . . . . . . . . . . . . . .
+
+13
+14
+14
+15
+
+7 Formal Verification Architecture and Reproducibility
+
+16
+
+2
+
+1
+
+Introduction, Retraction Ledger, and Formalization Boundary
+
+1.1
+
+Context and Motivation
+
+In constructive lattice gauge theory, T. Bałaban’s renormalization-group (RG) programme
+[1, 2, 3, 4, 5, 6] and J. Dimock’s expository reformulation [7, 8, 9] rely on three recurring
+finite-lattice structural mechanisms at each blocking step:
+1. decomposing a finite block lattice into small-field and large-field regions via an exact
+partition of unity and factorizing the resulting large-field weights over connected components
+into a hard-core polymer gas [16, 14];
+2. controlling field oscillations and block-averaging deviations on finite Ld cubes via discrete Poincaré inequalities and axial spanning-tree gauge fixing that translates plaquette
+curvature bounds into uniform link-potential bounds;
+3. balancing per-block Peierls large-field suppression [17] against the combinatorial entropy
+of connected lattice animals [15].
+The archived Version 1 of Record ARR-2026-5FCQWZC9RM9TF9DV attempted to assemble a
+primary-source traceability package discharging the ultraviolet structural hypotheses (A1), (A2),
+(A3), and (B5) for four-dimensional SU(Nc ) lattice Yang–Mills theory. As documented in the
+subsequent series audit across companion records [12, 13, 11, 10], Version 1 mixed genuine finitelattice mechanics with citation-only transcriptions of deep multi-scale renormalization estimates,
+stated an unconditional discharge in its original release, contained an erroneous illustrative
+d = 4, n = 3 lattice-animal count (86 instead of 84), left the size of the large-field suppression
+constant βLF unresolved, and asserted unconditional super-polynomial (M 3) summability from
+asymptotic freedom without the required profile exponent hypothesis θ0 > 1.
+
+1.2
+
+Explicit Retraction and Correction of Version 1
+
+This Version 2 is a complete, self-contained mathematical reconstruction. We state explicitly
+what is retracted and what is proved:
+• Zero Continuum or Millennium Claims: No unconditional four-dimensional continuum Yang–Mills existence theorem, no infinite-volume thermodynamic limit, no uniform
+multi-scale ultraviolet stability across N → ∞ lattice scales, and no Millennium mass-gap
+claim is asserted or proved in this paper.
+• Retraction of Citation-Only Discharges: All equation-level citations in Version 1
+to non-abelian random-walk propagator bounds, Ward–Takahashi cancellations, nonabelian multi-scale variational minimizers, and infinite-volume cluster expansions remain
+unformalized external literature references (Table 1); they are NOT treated as discharged
+theorems here.
+• Explicit Resolution of Four Version 1 Quantitative Defects:
+1. Lattice-animal count (d = 4, n = 3): Version 1 cited 86; Theorem 5.1 and exact BFS
+enumeration prove ad (3) = 3d(2d − 1), yielding a4 (3) = 84 ̸= 86 (unrooted count 28).
+2. βLF suppression dichotomy (v1 Remark 8.7): Theorem 5.3 proves algebraically that
+while βLF = 1 yields full suppression factor p0 , the large-reference reading βLF = 100
+2p0
+96
+19
+at p0 = 5/2 forces 1 − 1+β
+= 101
+> 20
+, destroying suppression.
+LF
+3. (M 3) profile summability (v1 Remark 12.1): Theorems 5.3–5.3 prove exact harmonic
+divergence H2k ≥ 1 + k/2 (refuting v1’s unconditional summability at θ0 = 1, A0 ≤ 1
+and θ0 < 1) contrasted with exact telescoping convergence S2 (N ) ≤ 2 − 1/N at
+A0 ≥ 2.
+3
+
+4. Direction-of-limit asymmetry (v1 Remark 10.4): Theorems 6.2–6.2 prove that (Lp )−(N −k) =
+1 at the physical scale k = N (no IR damping) and that naive asymptotic-freedom
+P
+remainders c/k diverge logarithmically.
+
+1.3
+
+Zero-Overlap Differentiation from Companion Records
+
+To guarantee zero duplication across the companion lattice-gauge portfolio:
+• [12] analyzes su(Nc ) Lie-algebra chart geometry, reflection-positivity tail bounds, and 2D
+character positivity; it does not treat connected-component pair-interaction factorization,
+cube Poincaré tensorization, or non-abelian axial spanning-tree reconstruction.
+• [13] studies non-product Doob exposure filtrations, Marton–Samson Γ coupling matrices,
+and exposure-order asymmetry; it consumes polymer bounds rather than proving small/large-field factorization, discrete cube Poincaré constants, or axial-gauge coercivity.
+• [11] develops coupled small-/large-field trapping recurrences for RG circuits; it does not
+treat finite-graph polymer factorization, L2 cube Poincaré spectra, or pure-gauge vs.
+axial-gauge coercivity.
+
+Exact Small-/Large-Field Partition of Unity and ConnectedPolymer Representation
+
+2
+
+Throughout, let K be any linearly ordered field (equipped with decidable order when absolute
+values |a| = max(a, −a) appear). All finite sums over Fin n and all subset sums over Ω : Fin n →
+Bool are defined purely algebraically without measure-theoretic or floating-point approximations.
+
+2.1
+
+Small-/Large-Field Sector Algebra
+
+Given block weights s, ℓ : Fin n → K representing small-field and large-field block indicators
+(χsb , χℓb ), define the sector weight of a large-field region Ω ⊆ Fin n by
+Ws,ℓ (Ω) :=
+
+Y
+
+ℓb
+
+Y
+
+sb .
+
+b∈Ω
+/
+
+b∈Ω
+
+Theorem 2.1 (Small-/Large-Field Product-to-Subset Expansion and Partition of Unity). For
+every n ∈ N and arbitrary s, ℓ : Fin n → K:
+1. Product-to-subset expansion:
+
+n−1
+Y
+
+X
+
+b=0
+
+Ω⊆Fin n
+
+(sb + ℓb ) =
+
+Ws,ℓ (Ω).
+
+2. Boolean partition of unity: If sb + ℓb = 1 for all b, then
+
+Ω⊆Fin n Ws,ℓ (Ω) = 1.
+
+P
+
+3. Sector orthogonality: If sb ℓb = 0 for all b and Ω1 ̸= Ω2 , then Ws,ℓ (Ω1 ) Ws,ℓ (Ω2 ) = 0.
+4. Sector idempotence: If s2b = sb and ℓ2b = ℓb for all b, then Ws,ℓ (Ω)2 = Ws,ℓ (Ω).
+5. Finite-measure sector decomposition: For any finite configuration space Fin m with weights
+µ : Fin m → K and block partitions satisfying s(x, b) + ℓ(x, b) = 1,
+m−1
+X
+x=0
+
+µ(x) =
+
+X
+
+m−1
+X
+
+Ω⊆Fin n x=0
+
+4
+
+µ(x) Ws(x),ℓ(x) (Ω).
+
+Table 1: Scope and Formalization Boundary Ledger for ARR-2026-5FCQWZC9RM9TF9DV Version 2.
+Every proved finite-lattice result maps 1:1 to a zero-Mathlib Lean 4.36.0 declaration and an
+AST-audited zero-float SymPy/pytest check; open continuum/infinite-volume steps are explicitly
+fenced off.
+Domain / Claim
+
+Exact Mathematical Status in
+Version 2
+
+Lean 4.36.0 /
+SymPy Artifact
+
+Epistemic
+Tier
+
+Small/large-field
+partition &
+connectedcomponent
+factorization
+
+PROVED on arbitrary finite block
+graphs Fin n: product-to-subset
+expansion, orthogonality, zero
+cross-edge pair-interaction factorization,
+Gruber–Kunz recursion,
+Mayer/Bonferroni envelopes,
+R-operation invariance.
+
+SmallLargePolymer
+Partition.lean (13
+thms); Suite 1 (64/64
+2 × 3 subsets).
+
+Unconditional
+finite-lattice
+theorem
+
+Cube averaging &
+discrete L2 Poincaré
+constants
+
+PROVED on QL,d (L, d ≥ 1): sharp
+factor-2 bound d(L − 1)/2 with
+linear-ramp attainment; exact
+CP (P2 ) = 21 , CP (P3 ) = 1, algebraic
+√
+λ1 (P4 ) = 2 − 2 characterization,
+2
+general L /8, dimension-independent
+cube tensorization.
+
+DiscreteCube
+Oscillation.lean (14
+thms); Suite 2 (exact
+eigenvalues).
+
+Unconditional
+finite-lattice
+theorem
+
+Axial-gauge
+spanning-tree
+coercivity (abelian &
+non-abelian)
+
+PROVED on finite 2D/3D boxes and
+general d-stacks: gauge invariance, 3D
+discrete Bianchi identity, exact
+plaquette-sum reconstruction, sharp
+(d − 1)(L − 1) attainment, 2D ℓ2
+coercivity m2 (m22 +1) , exact non-abelian
+group holonomy coercivity.
+
+AxialGaugeTree
+Coercivity.lean (14
+thms); Suite 3 (abelian
++ exact SU(2)).
+
+Unconditional
+finite-lattice
+theorem
+
+Lattice animals,
+rational Peierls
+thresholds & v1
+dichotomies
+
+PROVED: ad (3) = 3d(2d − 1)
+(a4 (3) = 84 ̸= 86), monotone injection
+ad (k + 1) ≥ dk , Klarner DFS
+(8d)k ≤ ((2d)3 )k , rational quadratic
+Peierls threshold, 4D
+x = 32 ⇒ 512q < 1, βLF and (M 3)
+dichotomies.
+
+PeierlsEntropy
+Thresholds.lean (13
+thms); Suite 4 (BFS
+enumeration).
+
+Unconditional
+finite-lattice
+theorem
+
+Pure-gauge &
+entropy breakdown
+obstructions
+
+PROVED: abelian 2D/3D and
+non-abelian pure-gauge spikes (Fp ≡ 0,
+|Ae | = M ) + axial annihilation; entropy
+blow-up at dq ≥ 1 (q = 1/4 in 4D);
+UV-vs.-IR asymmetry & F-SUM
+harmonic divergence.
+
+SharpObstructions
+AndBoundary.lean (12
+thms); Suite 5.
+
+Unconditional
+obstruction /
+refutation
+
+4D continuum YM,
+non-abelian
+multi-scale RG, mass
+gap
+
+RETRACTED / OPEN:
+non-abelian Ward–Takahashi
+cancellations, Landau/Coulomb gauge
+charts on non-linear SU(Nc ) strata, βLF
+constant derivation in [6], N → ∞
+continuum limit, and infinite-volume
+mass gap are NOT proved here.
+
+Explicitly fenced
+outside Lean/SymPy
+claims.
+
+Open literature
+/ not formalized
+
+5
+
+Proof. Part (1) follows by induction on n: splitting Ω⊆Fin (n+1) according to Ω(n) ∈ {false, true}
+P
+pulls out sn and ℓn respectively, giving Ω′ Ws,ℓ (Ω′ ) (sn + ℓn ). Part (2) substitutes sb + ℓb = 1
+into Part (1). For Part (3), if Ω1 (b0 ) ̸= Ω2 (b0 ) then the b0 -th factor of Ws,ℓ (Ω1 )Ws,ℓ (Ω2 ) equals
+sb0 ℓb0 = 0, annihilating the product. Part (4) applies factorwise multiplication. Part (5) follows
+by induction on m using linearity of the subset sum and Part (2). (Lean: small_large_partitio
+n_of_unity_expansion through finite_measure_sector_decomposition.)
+P
+
+2.2
+
+Exact Connected-Component Factorization
+
+Let adj : Fin n × Fin n → Bool be a block-adjacency relation. A family C0 , . . . , Ck−1 ⊆ Fin n is
+F
+a connected-component decomposition of Ω ⊆ Fin n relative to adj if (i) Ω = k−1
+r=0 Cr is a disjoint
+cover, and (ii) whenever r1 ̸= r2 , i ∈ Cr1 , and j ∈ Cr2 , we have adj(i, j) = false.
+Theorem 2.2 (Connected-Component Factorization of Block and Pair-Interaction Weights).
+Let C0 , . . . , Ck−1 be a connected-component decomposition of Ω ⊆ Fin n relative to adj.
+1. For any block-multiplicative weight W (S) :=
+W (Ω) =
+
+Q
+
+i∈S wi ,
+
+k−1
+Y
+
+W (Cr ).
+
+r=0
+
+2. For any edge-local pair interaction ψ : Fin n × Fin n → K satisfying ψ(i, j) = 1 whenever
+Q
+adj(i, j) = false, the total interaction Ψ(S) := i,j∈S ψ(i, j) factorizes with zero crosscomponent leakage:
+Ψ(Ω) =
+
+k−1
+Y
+
+Ψ(Cr ).
+
+r=0
+
+Proof. Swapping the outer product over r ∈ Fin k with the inner product over i ∈ Fin n (and
+(i, j) ∈ Fin n × Fin n in Part (2)) reduces each identity to a pointwise equality. For Part (2), if
+i∈
+/ Ω or j ∈
+/ Ω then every component factor is 1. If i ∈ Cri and j ∈ Crj with ri = rj , then the
+unique active factor at r = ri contributes ψ(i, j) while all r =
+̸ ri contribute 1. If ri ̸= rj , no
+single component contains both i and j (so the right-hand side is 1), while the no-cross-edge
+hypothesis gives adj(i, j) = false and hence ψ(i, j) = 1 on the left-hand side. (Lean: connected_
+component_weight_factorization, edge_local_interaction_component_factorization.)
+
+2.3
+
+Hard-Core Polymer Gas, Mayer Expansion, and R-Operation Stability
+
+On a finite polymer set Fin m with compatibility relation compat : Fin m × Fin m → Bool and
+activities z : Fin m → K, define the hard-core indicator
+Ihc (S) :=
+
+Y
+
+1compat(i,j) ,
+
+Zm (compat; z) :=
+
+i<j
+i,j∈S
+
+X
+S⊆Fin m
+
+Ihc (S)
+
+Y
+
+zi .
+
+i∈S
+
+Theorem 2.3 (Gruber–Kunz Recursion, Mayer/Bonferroni Bounds, and R-Operation Stability).
+1. One-polymer conditioning recursion: Separating S ∋ m from S ̸∋ m gives
+Zm+1 (compat; z) = Zm (compat; z\m ) + zm Zm (compat; zcompat(m) ),
+where (zcompat(m) )i := zi if compat(i, m) and 0 otherwise.
+2. Alternating Mayer spanning-subgraph expansion: For arbitrary edge weights I : Fin E →
+K,
+E−1
+Y
+
+(1 − Ie ) =
+
+e=0
+
+X
+
+Y
+
+H⊆Fin E e∈H
+
+6
+
+(−Ie ).
+
+3. Bonferroni sandwich: If 0 ≤ Ie ≤ 1 for all e ∈ Fin E, then
+1−
+
+E−1
+X
+
+E−1
+Y
+
+E−1
+X
+
+e=0
+
+e=0
+
+(1 − Ie ) ≤ 1 −
+
+Ie ≤
+
+e=0
+
+Ie +
+
+X
+
+Ie1 Ie2 .
+
+0≤e1 <e2 <E
+
+4. Balaban–Dimock R-operation normalization and perturbation stability: If sector weights
+Zorig (Ω) are replaced by regularized substitutes Zreg (Ω) satisfying |Zreg (Ω)−Zorig (Ω)| ≤ ε(Ω)
+for all Ω ⊆ Fin n, then
+X
+Ω
+
+Zreg (Ω) −
+
+X
+
+Zorig (Ω) ≤
+
+Ω
+
+X
+
+ε(Ω),
+
+Ω
+
+and exact sector normalization (ε ≡ 0) preserves the partition function identically.
+5. Monotonicity and large-field envelope: For 0 ≤ zi ≤ zi′ , Zm (compat; z) ≤ Zm (compat; z ′ ) ≤
+Qm−1
+′
+i=0 (1 + zi ).
+Proof. Part (1) factors the incompatibility checks against the final polymer m out of Ihc (S ∪{m})
+and absorbs them into the masked activity vector zcompat(m) . Part (2) applies Theorem 2.1(1) with
+P
+se = 1, ℓe = −Ie . Part (3) follows by induction on E using non-negativity of 1−IE , ( e<E Ie )IE ≥
+P
+P
+0, and ( e1 <e2 <E Ie1 Ie2 )IE ≥ 0. Part (4) applies linearity and the triangle inequality over Ω .
+Part (5) uses 0 ≤ Ihc (S) ≤ 1 and Theorem 2.1(1). (Lean: polymer_gas_one_step_recursion
+through polymer_partition_monotone_and_large_field_envelope.)
+
+3
+
+Finite-Cube Discrete Oscillation, Averaging, and DimensionIndependent Poincaré Constants
+
+Let QL,d := {0, 1, . . . , L − 1}d denote the finite d-dimensional block cube of side L ≥ 1, with
+P
+P
+2
+block average Ā := L−d x∈QL,d A(x), variance sum VarΣ
+QL,d (A) :=
+x∈QL,d (A(x) − Ā) , and
+P
+nearest-neighbor Dirichlet energy EQL,d (A) := e=(u,v)∈E(QL,d ) (A(v) − A(u))2 .
+
+3.1
+
+Factor-2 Sharpened Cube Block-Averaging Oscillation
+
+A naive diameter argument on QL,d yields |A(x) − Ā| ≤ maxy |A(x) − A(y)| ≤ d(L − 1)M when
+|∇e A| ≤ M . We prove that the exact sharp constant for deviation from the block average is
+strictly smaller by a factor of 2.
+Theorem 3.1 (Sharpened Cube Averaging Oscillation Bound and Exact Attainment). Let
+d ≥ 0, L ≥ 1, and A : QL,d → K satisfy |∇e A| ≤ M (M ≥ 0) on every nearest-neighbor bond
+e ∈ E(QL,d ). Then:
+1. Pairwise oscillation: For all x, y ∈ QL,d , |A(x) − A(y)| ≤ d(L − 1)M .
+2. Factor-2 sharpened averaging bound: For every x ∈ QL,d ,
+|A(x) − Ā| ≤
+
+d(L − 1)
+M.
+2
+
+3. Exact attainment: On the linear ramp Aramp (x1 , . . . , xd ) :=
+
+Pd
+
+µ=1 xµ (which satisfies
+d(L−1)
+|∇e Aramp | = 1), the mean is Āramp = 2
+and the corner x = (0, . . . , 0) attains
+
+|Aramp (0) − Āramp | =
+
+7
+
+d(L − 1)
+.
+2
+
+Proof. In d = 1, telescoping along the path gives |f (x) − f (y)| ≤ |x − y|M . Summing over
+y ∈ {0, . . . , L − 1} yields the exact quadratic distance sum
+2
+
+L−1
+X
+
+|y − x| = x(x + 1) + (L − 1 − x)(L − x) = L(L − 1) − 2x(L − 1 − x) ≤ L(L − 1),
+
+y=0
+
+P
+whence |f (x) − f¯| ≤ L1 y |f (x) − f (y)| ≤ L−1
+2 M . For general d, proceed by induction on
+d: let g(c) := A(·, c) be the slice mean at last coordinate c ∈ Fin L. Because averaging
+over the (d − 1)-slice is non-expansive on nearest-neighbor differences along the d-th axis,
+|g(c + 1) − g(c)| ≤ M . Splitting A(x′ , c) − Ā = (A(x′ , c) − g(c)) + (g(c) − ḡ) and applying the
+d(L−1)
+inductive hypothesis and the 1D result gives (d−1)(L−1)
+M + L−1
+M . Part (3) evaluates
+2
+2 M =
+2
+PL−1
+L(L−1)
+inductively across coordinates. (Lean: path_pairwise_oscillation_bound
+i=0 i =
+2
+through cube_averaging_exact_attainment.)
+
+3.2
+
+Exact Discrete L2 Path Poincaré Constants (L = 2, 3, 4 and General L)
+
+Theorem 3.2 (Exact Spectral Path Poincaré Constants and General-L Sharp L2 /8 Bound).
+Over any linearly ordered field K:
+1. Lagrange identity: For all L ≥ 1 and f : Fin L → K, 2L VarΣ
+PL (f ) =
+
+2
+x,y=0 (f (x)−f (y)) .
+
+PL−1
+
+1
+2. Exact L = 2 (CP (P2 ) = 12 ): VarΣ
+P2 (f ) = 2 EP2 (f ) identically.
+1
+2
+3. Sharp L = 3 (CP (P3 ) = 1): EP3 (f ) − VarΣ
+P3 (f ) = 3 (f0 − 2f1 + f2 ) ≥ 0, with equality iff f
+is affine (attained by (−1, 0, 1)).
+√
+4. Exact algebraic characterization for L = 4 (λ1 (P4 ) = 2 − 2): For any λ ∈ K with λ < 1:
+√
+7
+• if λ2 − 4λ + 2 ≥ 0 (i.e. λ ≤ 2 − 2, e.g. λ = 12
+), then λ VarΣ
+P4 (f ) ≤ EP4 (f ) for all
+f : Fin 4 → K;
+√
+• if λ2 − 4λ + 2 < 0 (i.e. 2 − 2 < λ < 1, e.g. λ = 10
+17 ), then the rational witness
+Σ
+fλ = (1, 1−λ, −(1−λ), −1) satisfies EP4 (fλ )−λ VarP4 (fλ ) = 2(1−λ)(λ2 −4λ+2) < 0.
+
+5. General-L bound (CP (PL ) ≤ L2 /8): For every L ≥ 2 and every f : Fin L → K,
+L2
+EPL (f ),
+8
+which is exact at L = 2 and strictly sharper than (L2 − 1)/6 for all L ≥ 3.
+VarΣ
+PL (f ) ≤
+
+Proof. Parts (1)–(3) follow by direct algebraic expansion. For Part (4), introduce the orthogonal
+coordinates u = f0 − f3 , v = f1 − f2 , and w = (f0 + f3 ) − (f1 + f2 ), in which completing the
+square yields the exact identity over K:
+EP4 (f ) − λ VarΣ
+P4 (f ) =
+
+1 − λ
+v 2 λ2 − 4λ + 2 2 2 − λ 2
+u−
++
+v +
+w .
+2
+1−λ
+2(1 − λ)
+4
+
+For λ < 1 and λ2 − 4λ + 2 ≥ 0, every coefficient is non-negative; for λ2 − 4λ + 2 < 0, setting u =
+2, v = 2(1 − λ), w = 0 annihilates the first and third squares and yields 2(1 − λ)(λ2 − 4λ + 2) < 0.
+P
+P
+For Part (5), combine Part (1) with symmetry a,b (fa − fb )2 = 2 a<b (fb − fa )2 and
+P
+Pb−1 2
+2
+Cauchy–Schwarz on each path segment: (fb − fa )2 = ( b−1
+k=a ∆k ) ≤ (b − a)
+k=a ∆k . Swapping
+the sums assigns edge k ∈ {0, . . . , L − 2} the exact multiplicity weight
+k L−1
+X
+X
+
+(b − a) =
+
+a=0 b=k+1
+
+L(k + 1)(L − 1 − k)
+.
+2
+
+Since (k + 1) + (L − 1 − k) = L, the arithmetic-geometric inequality 4(k + 1)(L − 1 − k) ≤
+L2
+L2 bounds each edge weight by L3 /8; dividing by L gives VarΣ
+PL (f ) ≤ 8 EPL (f ). (Lean:
+lagrange_variance_pairwise_identity through path_poincare_general_L_bound.)
+8
+
+3.3
+
+Cartesian-Product Tensorization and Dimension-Independent Cube Poincaré
+
+Theorem 3.3 (Dimension-Independent Cube Poincaré Constant). If PL (L ≥ 1) satisfies
+VarΣ
+PL (g) ≤ C EPL (g) for all g : Fin L → K (C ≥ 0), then for every dimension d ≥ 0 and every
+A : QL,d → K,
+VarΣ
+QL,d (A) ≤ C EQL,d (A)
+with the exact same dimension-independent constant C. In particular, CP (QL,d ) = 12 for L = 2,
+12
+2
+CP (QL,d ) = 1 for L = 3, 17
+10 < CP (QL,d ) < 7 for L = 4, and CP (QL,d ) ≤ L /8 for all L ≥ 2
+and all d ≥ 1.
+Proof. Induct on d. Setting g(c) := A(·, c) and µ := Ā = ḡ, the exact law of total variance
+decomposes
+VarΣ
+QL,d+1 (A)
+
+=
+
+L−1
+X
+
+d
+Σ
+VarΣ
+QL,d (A(·, c)) + L VarPL (g).
+
+c=0
+
+By induction, the first term is bounded by C
+and Cauchy–Schwarz on each slice difference,
+Ld (g(c + 1) − g(c))2 = L−d
+
+P
+
+c EQL,d (A(·, c)). By the 1D Poincaré hypothesis
+
+2
+
+ X
+
+(A(x, c + 1) − A(x, c))
+
+≤
+
+x∈QL,d
+
+so Ld VarΣ
+PL (g) ≤ C
+
+x EPL (A(x, ·)).
+
+P
+
+X
+
+(A(x, c + 1) − A(x, c))2 ,
+
+x∈QL,d
+
+Summing both inequalities yields C EQL,d+1 (A). (Lean:
+
+cartesian_product_poincare_tensorization, cube_poincare_dimension_independent.)
+
+We also verify the elementary analytic supremum-to-oscillation bridge used in Version 1
+Eq. (6): if |F (U )| ≤ M (M ≥ 0), then |F (U ) − F (U ′ )| ≤ 2M , with exact factor-2 attainment
+at F (±1) = ±M (Lean: analytic_sup_to_oscillation_factor_two). Figure 1 illustrates
+Theorems 3.1–3.3.
+(a) Factor-2 Sharpened Cube Averaging (QL, d)
+Block-averaging oscillation constant
+
+17.5
+
+(b) Dimension-Independent Cube Poincar\'e Bounds
+
+Diameter d = 3: d(L − 1)
+Sharp d = 4: d(L − 1)/2
+Diameter d = 4: d(L − 1)
+
+Discrete L 2 Poincar\'e constant CP(QL, d)
+
+Sharp d = 2: d(L − 1)/2
+Diameter d = 2: d(L − 1)
+Sharp d = 3: d(L − 1)/2
+
+20.0
+
+15.0
+12.5
+10.0
+7.5
+5.0
+2.5
+2
+
+3
+
+4
+
+Cube side length L
+
+5
+
+8
+L = 4 exact rational bracket:
+17 < 1 + √ 2 < 12
+7
+10
+2
+
+6
+4
+2
+0
+
+6
+
+Exact spectral CP(PL) = (2 − 2cos πL )−1
+Proved general-L bound L 2/8 (Thm 2.11)
+Naive (L 2 − 1)/6 bound
+
+10
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+Cube side length L (independent of dimension d)
+
+8
+
+Figure 1: Finite-cube oscillation and discrete L2 Poincaré constants on QL,d . (a) Factor-2
+sharpened block-averaging bound d(L−1)
+(attained by the linear ramp) vs. the diameter bound
+2
+d(L − 1). (b) Dimension-independent cube Poincaré constants CP (QL,d ) = CP (PL ) comparing
+the exact Neumann spectrum,
+our proved L2 /8 bound, and (L2 − 1)/6, with the exact rational
+√
+2
+12
+L = 4 bracket 17
+10 < 1 + 2 < 7 .
+
+9
+
+4
+
+Axial-Gauge Spanning-Tree Reconstruction and Curvatureto-Link Coercivity
+
+We now prove the gauge-theoretic core translating plaquette field-strength bounds into linkpotential bounds on finite cubes, both for linearized abelian fields in 2D/3D/dD and for exact
+non-abelian group holonomies over arbitrary gauge groups G (including SU(Nc )).
+
+4.1
+
+2D and 3D Abelian Axial-Gauge Coercivity and Bianchi Identity
+
+On a finite 2D rectangle Rm1 ,m2 := Fin (m1 + 1) × Fin (m2 + 1), a link 1-form A = (Ax , Ay )
+transforms under g : Rm1 ,m2 → K via Agx (x, y) = Ax (x, y) + g(x + 1, y) − g(x, y) and Agy (x, y) =
+Ay (x, y) + g(x, y + 1) − g(x, y), with elementary plaquette curvature
+F12 (A)(x, y) := Ax (x, y) + Ay (x + 1, y) − Ax (x, y + 1) − Ay (x, y).
+Analogously, on a 3D box Bm1 ,m2 ,m3 with links (Ax , Ay , Az ), define the three plaquette planes
+F12 , F13 , F23 .
+Theorem 4.1 (2D/3D Complete Axial-Gauge Reconstruction, Bianchi Identity, and Sharp
+Coercivity).
+1. Gauge invariance and 3D discrete Bianchi identity: Plaquette curvatures are identically
+gauge invariant (F (Ag ) = F (A) in 2D and 3D), and on every elementary 3-cell (x, y, z),
+F23 (x + 1, y, z) − F23 (x, y, z) − F13 (x, y + 1, z) − F13 (x, y, z)
+
+
+
+
++ F12 (x, y, z + 1) − F12 (x, y, z) = 0.
+
+
+2. Constructive 2D axial gauge and sharp ℓ∞ /ℓ2 coercivity:
+Defining the spanning-tree path
+
+Py−1
+P
+A
+integral g(x, y) := − x−1
+A
+(i,
+0)
++
+(x,
+j)
+yields
+Agy ≡ 0, Agx (·, 0) ≡ 0, and the
+x
+j=0 y
+i=0
+exact plaquette-sum reconstruction
+Agx (x, y) = −
+
+y−1
+X
+
+F12 (A)(x, j).
+
+j=0
+
+Hence if |F12 (A)| ≤ Fmax (Fmax ≥ 0), then |Agx (x, y)| ≤ m2 Fmax (attained identically at
+y = m2 on constant unit curvature F12 ≡ 1), and on every column x,
+m2
+X
+
+Agx (x, y)
+
+2
+
+y=0
+
+m −1
+
+≤
+
+2
+m2 (m2 + 1) X
+F12 (A)(x, j)2 .
+2
+j=0
+
+3. Constructive 3D axial gauge and sharp
+coercivity: Defining g(x, y, z) := − i<x Ax (i, 0, 0)+
+
+P
+P
+A
+A
+(x,
+j,
+0)
++
+(x,
+y,
+k)
+sets
+Agz ≡ 0, Agy (·, ·, 0) ≡ 0, Agx (·, 0, 0) ≡ 0, and reconj<y y
+k<z z
+structs
+P
+
+Agy (x, y, z) = −
+
+z−1
+X
+
+F23 (x, y, k),
+
+Agx (x, y, z) = −
+
+k=0
+
+z−1
+X
+k=0
+
+F13 (x, y, k) −
+
+y−1
+X
+
+F12 (x, j, 0).
+
+j=0
+
+Thus |Agy | ≤ m3 Fmax and |Agx | ≤ (m2 + m3 )Fmax (= 2(L − 1)Fmax on an L3 cube), attained
+identically at (0, m2 , m3 ) when F12 = F13 = 1, F23 = 0. More generally, summing d − 1
+coordinate-swept plaquette stacks of length L − 1 yields |Ag (e)| ≤ (d − 1)(L − 1)Fmax .
+
+10
+
+Proof. Gauge invariance and the 3D Bianchi identity are exact telescoping cancellations of edge
+potentials. In 2D, telescoping g(x, y+1)−g(x, y) = −Ay (x, y) and g(x+1, 0)−g(x, 0) = −Ax (x, 0)
+proves tree vanishing; inserting Agy ≡ 0 into F12 (Ag )(x, j) = F12 (A)(x, j) gives the step relation
+Agx (x, j + 1) = Agx (x, j) − F12 (A)(x, j), whose induction yields the plaquette-sum reconstrucP
+tion. Applying Cauchy–Schwarz to each Agx (x, y) gives (Agx (x, y))2 ≤ y j<y F12 (x, j)2 ≤
+m2 (m2 +1)
+2
+y j<m2 F12 (x, j)2 , and summing m
+yields the ℓ2 bound. The 3D proof follows
+y=0 y =
+2
+identically by first sweeping along y at z = 0 via F12 and then sweeping upward in z via F23 and
+F13 . (Lean: plaq2D_gauge_invariant through general_d_cube_axial_coercivity_bound.)
+
+P
+
+4.2
+
+P
+
+Exact Non-Abelian Group Holonomy Axial-Gauge Coercivity
+
+Crucially, axial-gauge coercivity is not restricted to linearized abelian potentials. Let (G, ·, 1, inv)
+be an arbitrary (possibly non-abelian) group equipped with a bi-invariant distance to identity
+dist : G → K satisfying dist(1) = 0, dist(a−1 ) = dist(a), dist(ab) ≤ dist(a) + dist(b), and
+dist(gag −1 ) = dist(a) (for SU(Nc ), both the Riemannian geodesic distance and the chordal
+Frobenius metric ∥U − I∥F satisfy these axioms identically).
+Given non-abelian link variables U = (Ux , Uy ) on Rm1 ,m2 , gauge transformations act by
+g
+Ux (x, y) = g(x, y) Ux (x, y) g(x+1, y)−1 and Uyg (x, y) = g(x, y) Uy (x, y) g(x, y+1)−1 , with oriented
+plaquette holonomy
+P (U )(x, y) := Ux (x, y) Uy (x + 1, y) Ux (x, y + 1)−1 Uy (x, y)−1 .
+Theorem 4.2 (Non-Abelian Axial-Gauge Holonomy-to-Link Coercivity). Let G be any gauge
+group with bi-invariant distance dist : G → K, and let U be a link configuration on Rm1 ,m2 with
+dist(P (U )(x, y)) ≤ Pmax (Pmax ≥ 0) for all plaquettes.
+1. Exact gauge covariance and norm invariance: For every gauge transformation g, P (U g )(x, y) =
+g(x, y) P (U )(x, y) g(x, y)−1 and hence dist(P (U g )(x, y)) = dist(P (U )(x, y)).
+2. Constructive non-abelian spanning-tree fixing: Setting
+g(x, y) :=
+
+x−1
+Y
+
+y−1
+Y
+
+Ux (i, 0)
+
+i=0
+
+Uy (x, j)
+
+
+
+j=0
+
+(left-to-right path-ordered product) fixes Uyg (x, y) = 1 for all (x, y) and Uxg (x, 0) = 1 for all
+x.
+3. Non-abelian holonomy coercivity: In this gauge, Uxg (x, y + 1) = P (U g )(x, y)−1 Uxg (x, y),
+and therefore
+
+dist Uxg (x, y) ≤ y Pmax ≤ m2 Pmax
+for every link (x, y).
+Proof. Part (1) cancels internal g-factors pairwise around the plaquette and applies bi-invariance
+dist(gag −1 ) = dist(a). Part (2) cancels path prefixes directly from the group axioms (verified
+in Lean 4 using zero axioms!). For Part (3), substituting Uyg ≡ 1 into P (U g )(x, y) yields
+P (U g )(x, y) = Uxg (x, y) Uxg (x, y+1)−1 , hence Uxg (x, y+1) = P (U g )(x, y)−1 Uxg (x, y). By induction
+on y using subadditivity, inversion symmetry, and Part (1), dist(Uxg (x, y+1)) ≤ dist(P (U )(x, y))+
+dist(Uxg (x, y)) ≤ (y + 1)Pmax . (Lean: nonabelian_plaquette_gauge_covariance through
+nonabelian_axial_gauge_holonomy_coercivity; SymPy Suite 3 verifies this on non-commuting
+rational Pythagorean-quadruple SU(2) quaternions.)
+
+11
+
+5
+
+Lattice-Animal Combinatorics, Rational Peierls Thresholds,
+and Version 1 Dichotomies
+
+5.1
+
+Exact Lattice-Animal Enumeration and Constructive Bounds
+
+Let ad (n) denote the number of rooted connected n-site subsets (lattice animals) of Zd containing
+the origin 0.
+Theorem 5.1 (Exact Rooted 3-Site Count, Monotone Lower Bound, and Klarner Upper
+Envelope).
+1. Exact size-3 formula and v1 correction: For every dimension d ≥ 1,
+2d
++ 2d(2d − 1) = 3d(2d − 1).
+2
+!
+
+ad (3) =
+
+In particular, a1 (3) = 3, a2 (3) = 18, a3 (3) = 45, and a4 (3) = 84 ̸= 86 (formally correcting
+Version 1’s erroneous 86; the unrooted translation-class count in d = 4 is 84/3 = 28).
+2. Constructive exponential lower bound (ad (k + 1) ≥ dk ): Mapping each monotone step
+sequence s : Fin k → Fin d to the set of visited sites {vt (s) : 0 ≤ t ≤ k} ⊂ Nd (where
+vt+1 = vt + es(t) ) produces k + 1 pairwise distinct sites (∥vt ∥1 = t) and is strictly injective
+from (Fin d)k into rooted (k + 1)-site animals of Zd . Hence ad (n) ≥ dn−1 for all d, n ≥ 1.
+3. Klarner / Balaban–Dimock DFS spanning-tree upper envelope: Encoding a rooted spanning
+tree of k edges in Zd by a 2k-step DFS walk (binary forward/backtrack bitstring of length
+2k, with k forward directions in {1, . . . , 2d}) satisfies 4k (2d)k = (8d)k ≤ ((2d)3 )k for all
+d ≥ 1, recovering the Balaban–Dimock Lemma C.1 base Canim = (2d)3 .
+Proof. For Part (1), any connected 3-site animal containing 0 in the bipartite graph Zd has either
+deg(0) = 2 ( 2d
+2 = d(2d − 1) choices) or deg(0) = 1 (2d choices of neighbor v, then 2d − 1 choices
+of w ∼ v, w ̸= 0; bipartiteness guarantees w ̸∼ 0 and uniqueness of v). For Part (2), ∥vt (s)∥1 = t
+implies both self-avoidance and unique recovery of the ordered trajectory v0 , v1 , . . . , vk from the
+unordered set of visited sites, whence vt+1 − vt recovers s(t) uniquely. Part (3) is direct naturalnumber arithmetic using d2 ≥ 1. (Lean: rooted_animals_size3_exact_and_v1_correction
+through klarner_dfs_entropy_upper_identity; exact BFS counts in Table 2.)
+
+Table 2: Exact rooted lattice-animal counts ad (n) verified by brute-force BFS enumeration
+(Suite 4) against our constructive monotone lower bound dn−1 , Klarner DFS upper bound
+(8d)n−1 , and Balaban–Dimock base ((2d)3 )n−1 . Highlighted entry a4 (3) = 84 formally corrects
+Version 1’s 86.
+Dimension d
+
+Size n
+
+Lower dn−1
+
+Exact ad (n)
+
+DFS (8d)n−1
+
+BD ((2d)3 )n−1
+
+1
+2
+2
+3
+3
+4
+
+3
+3
+4
+3
+4
+3
+
+1
+4
+8
+9
+27
+16
+
+3
+18
+76
+45
+344
+84 (v1: 86∗ )
+
+64
+256
+4,096
+576
+13,824
+1,024
+
+64
+4,096
+262,144
+46,656
+10,077,696
+262,144
+
+∗
+
+Retracted Version 1 illustrative value; exact unrooted count is 28, rooted count 3 × 28 = 84.
+
+12
+
+5.2
+
+Exact Rational Peierls Thresholds and Version 1 Dichotomies
+
+Theorem 5.2 (Rational Peierls Polymer Contraction and 4D Explicit Witness). Let C ≥ 0,
+q ≥ 0, and x ≥ 0 in K.
+1. Uniform geometric ceiling and large-cluster tail: Whenever Cq < 1, for all N, n0 , M ∈ N,
+N
+X
+
+(Cq)
+
+n=1
+
+n
+
+Cq 1 − (Cq)N
+=
+1 − Cq
+
+
+
+≤
+
+M
+−1
+X
+
+Cq
+,
+1 − Cq
+
+(Cq)n0 +k ≤
+
+k=0
+
+(Cq)n0
+.
+1 − Cq
+
+2. Purely algebraic quadratic threshold: If q ≤ (1 + x + 12 x2 )−1 (valid for q = e−x at all
+x = βκ ≥ 0) and 1 + x + 12 x2 > C, then Cq < 1 strictly.
+3. Explicit 4D witness: For C = (2d)3 = 512 (d = 4) and x ≥ 32, we have 1 + x + 12 x2 ≥
+512
+545 > 512, giving 512q ≤ 512
+545 < 1 and uniform connected-polymer sum ceiling 33 < 16.
+−1 k
+N and ordered-field
+Proof. Follows from the exact telescoping identity (1 − r) N
+k=0 r = 1 − r
+1 2
+inversion of C < 1 + x + 2 x . (Lean: geom_sum_exact_identity through peierls_rational_qua
+dratic_threshold and four_dim_explicit_peierls_witness.)
+
+P
+
+Theorem 5.3 (Formal Adjudication of Version 1’s βLF and (M 3) Dichotomies). Over any
+linearly ordered field K:
+1. βLF suppression dichotomy (v1 Remark 8.7): With c(βLF ) = 1+β2 LF and p0 = 52 , the O(1)
+reading βLF = 1 yields c(1)p0 = p0 , whereas the large-reference reading βLF = 100 forces
+the first-order lower bound on e−cp0 to satisfy
+1 − c(100) p0 =
+
+96
+19
+>
+= 0.95,
+101
+20
+
+confirming total collapse of large-field suppression under the large-reference reading.
+P k
+
+2. Harmonic divergence (v1 Remark 12.1 failure): For all k ∈ N, H2k := 2j=1 1j ≥ 1 + k2 ,
+refuting Version 1’s unconditional (M 3) summability claim at θ0 = 1, A0 ≤ 1 (and all
+θ0 < 1).
+3. Inverse-square convergence witness: For all N ≥ 1, S2 (N ) :=
+confirming summability in the A0 ≥ 2 regime.
+
+PN
+
+1
+j=1 j 2
+
+≤ 2 − N1 < 2,
+
+96
+19
+1
+Proof. Part (1) is the exact identity 101
+− 20
+= 2020
+> 0. Part (2) groups dyadic blocks
+1
+1
+k
+k+1
+−1
+of 2 terms each bounded below by (2 ) . Part (3) telescopes (m+2)
+2 ≤ (m+1)(m+2) =
+1
+1
+m+1 − m+2 . (Lean: beta_LF_suppression_dichotomy, harmonic_dyadic_divergence_lower_bound,
+
+inverse_square_telescoping_bound.)
+
+6
+
+Sharp Structural Obstructions and End-to-End Finite-Lattice
+Synthesis
+
+We establish two sharp no-go obstructions delineating the exact boundaries of the finite-lattice
+package, together with the UV-vs.-IR direction-of-limit asymmetry.
+
+13
+
+6.1
+
+Obstruction 1: Pure-Gauge Oscillation Obstruction
+
+Theorem 6.1 (Abelian and Non-Abelian Pure-Gauge Oscillation Obstruction).
+1. Abelian 2D/3D zero-curvature blow-up: On any finite rectangle Rm1 ,m2 (m1 , m2 ≥ 1), the
+pure-gauge spike A(M ) = dg (M ) with g (M ) (0, 0) = M and 0 elsewhere satisfies F12 (A(M ) ) ≡
+(M )
+(M )
+(M )
+0 identically on every plaquette, yet |Ax (0, 0)| = |M | and |Ax (0, 0) − Ax (0, 1)| = |M |.
+Consequently, for every proposed constant Cunfixed ∈ K, there exists a flat field A (Fmax = 0)
+violating |Ax (0, 0)| ≤ Cunfixed Fmax . The same holds in 3D (F12 = F13 = F23 ≡ 0,
+|Ax (0, 0, 0)| = |M |).
+2. Non-abelian pure-gauge obstruction: In any gauge group G with bi-invariant distance
+dist and any h ∈ G, the pure-gauge configuration U = 1g with g(0, 0) = h and 1 elsewhere has trivial plaquette holonomy dist(P (U )(x, y)) = 0 everywhere, yet link distance
+dist(Ux (0, 0)) = dist(h).
+3. Sharp contrast (axial-gauge annihilation): Applying Theorem 4.1’s or Theorem 4.2’s
+complete axial spanning-tree transformation annihilates every pure-gauge spike identically
+(Ag ≡ 0, dist(U g ) ≤ 0).
+Proof. Flatness follows immediately from gauge invariance of Fp (and dist(Pp )) applied to
+the zero/identity field, while evaluating the gauge transform at the origin link yields −M
+(respectively h). Applying axial-gauge reconstruction then sums identically zero plaquettes,
+annihilating every link. (Lean: pure_gauge_2D_zero_curvature_arbitrary_amplitude through
+nonabelian_pure_gauge_obstruction; illustrated in Figure 2.)
+
+g
+x
+
+j
+
+3
+
+Lattice coordinate y
+
+F12
+
+=0
+
+(1, 2)
+
+2
+F12
+
+(1, 1)
+
+1
+F12
+
+(1, 0)
+Spanning tree (A g = 0 / U g = 1)
+Reconstructed non-tree links
+Highlighted 3-plaquette stack
+
+0
+0
+
+1
+
+2
+
+Lattice coordinate x
+
+Sharp coercivity constant (d − 1)(L − 1)
+
+(a) Complete Axial Spanning Tree
+& Plaquette Reconstruction
+2
+16
+A (1, 3) = − ∑ F12(1, j)
+
+(b) Sharp Axial Coercivity vs. Pure-Gauge Obstruction
+Axial d = 2: max|A g|/Fmax = L − 1
+Axial d = 3: max|A g|/Fmax = 2(L − 1)
+Axial d =pure-gauge
+4: max|A g|/Fspike
+L − 1)
+max = 3(
+Unfixed
+A (M):
+on pure
+FAxial
+, yet max|
+Ae| =gauge
+M → ∞A (M): identically 0
+p ≡ 0gauge
+
+14
+12
+
+(ratio max|A|/max|F| = +∞, Thm 5.2)
+
+10
+8
+6
+4
+2
+0
+
+3
+
+2
+
+3
+
+4
+
+Cube side length L
+
+5
+
+6
+
+Figure 2: Axial-gauge spanning-tree geometry and pure-gauge obstruction. (a) Complete 2D
+axial spanning tree (blue solid links fixed to 0 or 1) reconstructing non-tree horizontal links
+(orange/red) by summing enclosed plaquettes. (b) Exact sharp coercivity scaling (d − 1)(L − 1)
+across d = 2, 3, 4 vs. the unfixed pure-gauge spike (Fp ≡ 0, max |Ae | = M → ∞) and its exact
+annihilation by axial gauge fixing.
+
+6.2
+
+Obstruction 2: Entropy-Dominated Breakdown and UV-vs.-IR Asymmetry
+
+Theorem 6.2 (Entropy-Dominated Breakdown and Direction-of-Limit Asymmetry). Over any
+linearly ordered field K:
+
+14
+
+1. Linear breakdown at monotone threshold: Using the constructively proved monotone-animal
+lower bound ad (n) ≥ dn−1 (Theorem 5.1(2)), whenever q > 0 satisfies dq ≥ 1,
+N
+X
+
+(∀N ∈ N).
+
+dn−1 q n ≥ qN
+
+n=1
+
+In particular, in d = 4 at q = 14 (βκ ≤ ln 4), the partial polymer weight sum is at least N/4
+and diverges unconditionally.
+2. Exponential breakdown above threshold: Whenever dq = 1 + δ with δ > 0, the N -th cluster
+term alone satisfies dN q N +1 = q(1 + δ)N ≥ q(1 + N δ), proving exponential blow-up.
+3. UV-vs.-IR direction-of-limit asymmetry (v1 Remark 10.4): For blocking ratio L ≥ 2 and
+irrelevance exponent p ≥ 1, the factor ρ(N, k) := (Lp )−(N −k) equals 1 identically at the
+physical scale k = N (zero IR damping) while decaying geometrically by (Lp )−1 per step
+toward the UV cutoff k = 0.
+4. Continuum-direction F-SUM divergence: For any c > 0,
+
+P2k
+
+j=1 c/j ≥ c(1 + k/2) → ∞.
+
+Proof. Part (1) rewrites dn−1 q n = q(dq)n−1 ≥ q. Part (2) applies the exact Bernoulli inequality
+(1 + δ)N ≥ 1 + N δ (Lean: bernoulli_inequality_nonneg). Part (3) follows from N − N = 0 and
+(Lp )−(N −k) = (Lp )−1 (Lp )−(N −(k+1)) . Part (4) scales Theorem 5.3(2) by c > 0. (Lean: entropy_
+dominated_breakdown_linear through continuum_direction_fsum_divergence; Figure 3.)
+(b) (M3) Profile Summability & βLF Dichotomy
+6
+5
+
+Partial sum value
+
+Partial polymer weight sum (log scale)
+
+(a) 4D Peierls Contraction vs. Entropy Breakdown
+4D Peierls (x = 32, C = 512): r = 512/545 < 1
+Uniform ceiling 512/33 ≈ 15.52
+4D threshold (q = 1/4): linear ≥ N/4
+4D breakdown (q = 1/3): exp. ∑4n − 1(1/3)n
+
+101
+
+100
+
+Exact d = 4 rooted animals:
+
+βLF dichotomy (Thm 4.10):
+5 = 96 > 0.95
+βLF = 100, p0 = 52 ⇒ 1 − 101
+101 Harmonic H (θ0 = 1, A0 = 1: diverges)
+2
+
+4
+
+k
+
+Proved lower bound 1 + k/2 (Thm 4.11)
+Inverse-square S2(2k) (A0 = 2: converges)
+Proved telescoping ceiling 2 − 2−k (Thm 4.12)
+
+3
+2
+
+a4(1) = 1, a4(2) = 8, a4(3) = 84
+
+(correcting v1's 86)
+
+1
+2
+
+4
+
+6
+
+8
+
+10
+
+Maximum polymer size N
+
+12
+
+14
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+Dyadic scale index k (partial sum up to N = 2k)
+
+8
+
+Figure 3: Peierls contraction vs. entropy breakdown and Version 1 dichotomies. (a) 4D Peierls
+contraction at x = 32, C = 512 (r = 512/545, ceiling 512/33) contrasted against exact linear
+(q = 1/4) and exponential (q = 1/3) entropy-dominated breakdown using the proved monotoneanimal bound a4 (n) ≥ 4n−1 . (b) Exact harmonic divergence H2k ≥ 1 + k/2 vs. inversesquare telescoping convergence S2 (2k ) ≤ 2 − 2−k , with the βLF = 100 collapse annotation
+(96/101 > 0.95).
+
+6.3
+
+End-to-End Finite-Lattice Synthesis
+
+Combining Modules 1–4 yields two unified finite-lattice closure theorems (Lean: finite_cube_axia
+l_curvature_to_oscillation_package and finite_lattice_balaban_dimock_closure_package):
+1. On any finite 2D block cube with |F12 (A)| ≤ Fmax , complete axial gauge simultaneously
+preserves F12 , annihilates all tree links, bounds every link by m2 Fmax , bounds every
+link-to-link oscillation by 2m2 Fmax , and enforces exact column ℓ2 coercivity m2 (m22 +1) .
+15
+
+2. On any finite block lattice with orthogonal partition of unity sb + ℓb = 1, sb ℓb = 0, and
+rational Peierls parameters q ≤ (1 + x + 12 x2 )−1 with 1 + x + 12 x2 > C, the partition of
+Cq
+unity, orthogonality, contraction Cq < 1, and uniform polymer-sum ceiling 1−Cq
+hold
+simultaneously without any continuum or infinite-volume assumption.
+
+7
+
+Formal Verification Architecture and Reproducibility
+
+Every theorem in Sections 2–5 is independently verified by two orthogonal zero-approximation
+pipelines in the public MIT repository https://github.com/lluiseriksson/balaban-dimoc
+k-finite-lattice-v2 (tag v1.0.0):
+Table 3: One-to-one mapping between manuscript sections, standalone zero-Mathlib Lean 4.36.0
+modules (-DwarningAsError=true, 0 sorry, 66 audited declarations), and AST-audited zerofloat SymPy/pytest suites.
+Sec.
+
+Lean 4.36.0 Module
+
+§2
+
+SmallLargePolymerPartition
+.lean
+
+13
+
+§3
+
+DiscreteCubeOscillation.le
+an
+
+14
+
+§4
+
+AxialGaugeTreeCoercivity.l
+ean
+
+14
+
+§5
+
+PeierlsEntropyThresholds.l
+ean
+
+13
+
+§6
+
+SharpObstructionsAndBounda
+ry.lean
+
+12
+
+Total
+
+AuditAxioms.lean (all 5
+
+66
+
+modules)
+
+Thms
+
+Zero-Float SymPy / Pytest Mirror
+Suite 1: symbolic n = 4 expansion, 64/64 2 × 3 grid
+component factorizations, P5 Gruber–Kunz recursion,
+Mayer/Bonferroni sandwich.
+Suite 2: 12 linear-ramp attainments
+(d = 1..4, L = 2..4), exact Neumann spectra
+(P2 , P3 , P4 , Q2,2 , Q2,3 , Q3,2 ), L = 4 rational bracket
+7 10
+[ 12
+, 17 ].
+Suite 3: 2D (3 × 3) & 3D (23 ) abelian reconstruction +
+Bianchi identity, exact rational Pythagorean-quadruple
+SU(2) non-abelian holonomy coercivity.
+Suite 4: brute-force BFS animal counts
+(a4 (3) = 84 ̸= 86), 4D r = 512/545 ceiling 512/33,
+βLF = 100 (96/101 > 19/20), harmonic vs. S2 .
+Suite 5: 2D pure-gauge spike (M = 1000) + axial
+annihilation, 4D entropy breakdown at q = 1/4, 1/3,
+UV-vs.-IR ratio at N = 8.
+AST zero-float guard (0 violations) + 7/7
+pytest -W error.
+
+Reproducibility Commands. Running lakebuild&&lakeenvleanlean/AuditAxioms.lean
+under Lean 4.36.0 builds all 66 headline declarations with -DwarningAsError=true and confirms
+axiom dependence strictly within [propext,Classical.choice,Quot.sound] (with nonabelian_a
+xial_gauge_tree_fixing depending on zero axioms). Running python3src/verify_zero_float.p
+y&&pytest-v-Werrortests/ executes the AST zero-float guard and all 5 exact rational/SymPy
+suites (7/7 tests passing), emitting data/verification_summary.json.
+
+References
+[1] Tadeusz Bałaban. Propagators and renormalization transformations for lattice gauge
+theories. I. Communications in Mathematical Physics, 95:17–40, 1984.
+[2] Tadeusz Bałaban. Averaging operations for lattice gauge theories. Communications in
+Mathematical Physics, 98:17–51, 1985.
+[3] Tadeusz Bałaban. Renormalization group approach to lattice gauge field theories. I. generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions. Communications in Mathematical Physics, 109:249–301,
+1987.
+16
+
+[4] Tadeusz Bałaban. Convergent renormalization expansions for lattice gauge theories. Communications in Mathematical Physics, 119:243–285, 1988.
+[5] Tadeusz Bałaban. Large field renormalization. I. the basic step of the R operation. Communications in Mathematical Physics, 122:175–202, 1989.
+[6] Tadeusz Bałaban. Large field renormalization. II. localization, exponentiation, and bounds
+for the R operation. Communications in Mathematical Physics, 122:355–392, 1989.
+[7] Jonathan Dimock. The renormalization group according to Balaban — I. small fields.
+Reviews in Mathematical Physics, 25(7):1330010, 2013.
+[8] Jonathan Dimock. The renormalization group according to Balaban — II. large fields.
+Journal of Mathematical Physics, 54(9):092301, 2013.
+[9] Jonathan Dimock. The renormalization group according to Balaban — III. convergence.
+Annales Henri Poincaré, 15:2133–2175, 2014.
+[10] Lluis Eriksson. Audited conditional proof-ledger architecture, finite-volume lattice Yang–
+Mills interface theorems, and exact obstruction boundaries, 2026. AIRR.SCIENCE Record
+ARR-2026-6XR934XYNJ9V1B0P.
+[11] Lluis Eriksson. Conditional ultraviolet stability in multiscale lattice gauge circuits:
+Exact Balaban–Doob martingale telescoping, coupled small-/large-field trapping regions, and sharp threshold counterexamples, 2026. AIRR.SCIENCE Record ARR-20266RC0ZG5NW08AZ9WD.
+[12] Lluis Eriksson. Large-field suppression and conditioning obstructions in finite-volume Wilson
+lattice gauge theories, 2026. AIRR.SCIENCE Record ARR-2026-1KD8YWD6KE8SKTHQ.
+[13] Lluis Eriksson. Non-product Doob exposure-filtration influence, Marton–Samson coupling
+matrices, sharp exposure-order asymmetry, and conditional polymer-remainder bounds,
+2026. AIRR.SCIENCE Record ARR-2026-15XPZCFB4T847870.
+[14] Roberto Fernández and Aldo Procacci. Cluster expansion for abstract polymer models —
+new bounds from an old approach. Communications in Mathematical Physics, 274:123–140,
+2007.
+[15] David A. Klarner. Cell growth problems. Canadian Journal of Mathematics, 19:851–863,
+1967.
+[16] Roman Kotecký and David Preiss. Cluster expansion for abstract polymer models. Communications in Mathematical Physics, 103:491–498, 1986.
+[17] Rudolf Peierls. On Ising’s model of ferromagnetism. Mathematical Proceedings of the
+Cambridge Philosophical Society, 32(3):477–481, 1936.
+
+17
+
+

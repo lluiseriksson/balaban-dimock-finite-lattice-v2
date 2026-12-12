@@ -1,0 +1,89 @@
+import SmallLargePolymerPartition
+import DiscreteCubeOscillation
+import AxialGaugeTreeCoercivity
+import PeierlsEntropyThresholds
+import SharpObstructionsAndBoundary
+
+/-!
+# Comprehensive Axiom Audit for BalabanDimockStructure (66 Audited Headline Theorems)
+
+Verifies that every headline theorem across all five modules depends strictly on
+the three standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`,
+with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero `Lean.trustCompiler`.
+-/
+
+-- Module 1: SmallLargePolymerPartition (13 audited declarations)
+#print axioms BalabanDimockStructure.small_large_partition_of_unity_expansion
+#print axioms BalabanDimockStructure.boolean_partition_of_unity
+#print axioms BalabanDimockStructure.sector_orthogonality
+#print axioms BalabanDimockStructure.sector_idempotence
+#print axioms BalabanDimockStructure.finite_measure_sector_decomposition
+#print axioms BalabanDimockStructure.connected_component_weight_factorization
+#print axioms BalabanDimockStructure.edge_local_interaction_component_factorization
+#print axioms BalabanDimockStructure.polymer_gas_one_step_recursion
+#print axioms BalabanDimockStructure.mayer_alternating_subgraph_expansion
+#print axioms BalabanDimockStructure.bonferroni_first_order_lower
+#print axioms BalabanDimockStructure.bonferroni_second_order_upper
+#print axioms BalabanDimockStructure.r_operation_normalization_and_stability
+#print axioms BalabanDimockStructure.polymer_partition_monotone_and_large_field_envelope
+
+-- Module 2: DiscreteCubeOscillation (14 audited declarations)
+#print axioms BalabanDimockStructure.path_pairwise_oscillation_bound
+#print axioms BalabanDimockStructure.path_mean_deviation_half_diameter_bound
+#print axioms BalabanDimockStructure.path_mean_deviation_exact_attainment
+#print axioms BalabanDimockStructure.cube_pairwise_oscillation_bound
+#print axioms BalabanDimockStructure.cube_averaging_half_diameter_bound
+#print axioms BalabanDimockStructure.cube_averaging_exact_attainment
+#print axioms BalabanDimockStructure.lagrange_variance_pairwise_identity
+#print axioms BalabanDimockStructure.path_poincare_L2_exact
+#print axioms BalabanDimockStructure.path_poincare_L3_sharp
+#print axioms BalabanDimockStructure.path_poincare_L4_exact_spectral_characterization
+#print axioms BalabanDimockStructure.path_poincare_general_L_bound
+#print axioms BalabanDimockStructure.cartesian_product_poincare_tensorization
+#print axioms BalabanDimockStructure.cube_poincare_dimension_independent
+#print axioms BalabanDimockStructure.analytic_sup_to_oscillation_factor_two
+
+-- Module 3: AxialGaugeTreeCoercivity (14 audited declarations)
+#print axioms BalabanDimockStructure.plaq2D_gauge_invariant
+#print axioms BalabanDimockStructure.axial_gauge_2D_tree_vanishes
+#print axioms BalabanDimockStructure.axial_gauge_2D_plaquette_reconstruction
+#print axioms BalabanDimockStructure.axial_gauge_2D_sup_coercivity_and_attainment
+#print axioms BalabanDimockStructure.axial_gauge_2D_l2_coercivity
+#print axioms BalabanDimockStructure.plaq3D_gauge_invariant
+#print axioms BalabanDimockStructure.discrete_bianchi_3D_identity
+#print axioms BalabanDimockStructure.axial_gauge_3D_tree_vanishes
+#print axioms BalabanDimockStructure.axial_gauge_3D_plaquette_reconstruction
+#print axioms BalabanDimockStructure.axial_gauge_3D_coercivity_and_attainment
+#print axioms BalabanDimockStructure.general_d_cube_axial_coercivity_bound
+#print axioms BalabanDimockStructure.nonabelian_plaquette_gauge_covariance
+#print axioms BalabanDimockStructure.nonabelian_axial_gauge_tree_fixing
+#print axioms BalabanDimockStructure.nonabelian_axial_gauge_holonomy_coercivity
+
+-- Module 4: PeierlsEntropyThresholds (13 audited declarations)
+#print axioms BalabanDimockStructure.bernoulli_inequality_nonneg
+#print axioms BalabanDimockStructure.quadratic_binomial_lower_envelope
+#print axioms BalabanDimockStructure.geom_sum_exact_identity
+#print axioms BalabanDimockStructure.peierls_polymer_sum_uniform_bound
+#print axioms BalabanDimockStructure.peierls_large_cluster_tail_bound
+#print axioms BalabanDimockStructure.peierls_rational_quadratic_threshold
+#print axioms BalabanDimockStructure.rooted_animals_size3_exact_and_v1_correction
+#print axioms BalabanDimockStructure.monotone_lattice_animal_injective
+#print axioms BalabanDimockStructure.klarner_dfs_entropy_upper_identity
+#print axioms BalabanDimockStructure.beta_LF_suppression_dichotomy
+#print axioms BalabanDimockStructure.harmonic_dyadic_divergence_lower_bound
+#print axioms BalabanDimockStructure.inverse_square_telescoping_bound
+#print axioms BalabanDimockStructure.four_dim_explicit_peierls_witness
+
+-- Module 5: SharpObstructionsAndBoundary (12 audited declarations)
+#print axioms BalabanDimockStructure.pure_gauge_2D_zero_curvature_arbitrary_amplitude
+#print axioms BalabanDimockStructure.no_gauge_unfixed_curvature_to_link_bound
+#print axioms BalabanDimockStructure.axial_gauge_annihilates_pure_gauge_2D
+#print axioms BalabanDimockStructure.pure_gauge_3D_obstruction_and_repair
+#print axioms BalabanDimockStructure.nonabelian_pure_gauge_obstruction
+#print axioms BalabanDimockStructure.entropy_dominated_breakdown_linear
+#print axioms BalabanDimockStructure.entropy_dominated_breakdown_exponential
+#print axioms BalabanDimockStructure.four_dim_entropy_breakdown_at_quarter
+#print axioms BalabanDimockStructure.uv_vs_ir_direction_of_limit_asymmetry
+#print axioms BalabanDimockStructure.continuum_direction_fsum_divergence
+#print axioms BalabanDimockStructure.finite_cube_axial_curvature_to_oscillation_package
+#print axioms BalabanDimockStructure.finite_lattice_balaban_dimock_closure_package

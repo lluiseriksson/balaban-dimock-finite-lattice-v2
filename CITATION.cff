@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Finite-Lattice Balaban-Dimock Structural Mechanics: Exact Small-/Large-Field Polymer Partitions, Axial-Gauge Spanning-Tree Oscillation Bounds, Discrete Cube Poincare Constants, and Peierls-Entropy Threshold Obstructions"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "2.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-5FCQWZC9RM9TF9DV/"
+repository-code: "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-5FCQWZC9RM9TF9DV"

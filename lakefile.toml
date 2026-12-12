@@ -1,0 +1,40 @@
+name = "balaban-dimock-finite-lattice-structure"
+version = "2.0.0"
+defaultTargets = [
+  "SmallLargePolymerPartition",
+  "DiscreteCubeOscillation",
+  "AxialGaugeTreeCoercivity",
+  "PeierlsEntropyThresholds",
+  "SharpObstructionsAndBoundary",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "SmallLargePolymerPartition"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "DiscreteCubeOscillation"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AxialGaugeTreeCoercivity"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PeierlsEntropyThresholds"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SharpObstructionsAndBoundary"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

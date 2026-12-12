@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.05in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\leanid}[1]{{\small\nolinkurl{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{\textbf{Finite-Lattice Balaban--Dimock Structural Mechanics: Exact Small-/Large-Field Polymer Partitions, Axial-Gauge Spanning-Tree Oscillation Bounds, Discrete Cube Poincar\'e Constants, and Peierls--Entropy Threshold Obstructions}}
+
+\author{Lluis Eriksson\\
+Independent Researcher, \"Ostersund, Sweden\\
+\texttt{editor@airr.science}}
+
+\date{December 12, 2026 \\ \small Version 2 --- Record \texttt{ARR-2026-5FCQWZC9RM9TF9DV}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, and formally verified Version~2 reconstruction of Record \texttt{ARR-2026-5FCQWZC9RM9TF9DV}, isolating and proving from first principles the genuine finite-lattice mathematical core of the Balaban--Dimock structural package for lattice Yang--Mills theory while explicitly retracting all unproved continuum, infinite-volume, or unconditional ultraviolet-discharge assertions from Version~1. Over an arbitrary linearly ordered field $K$ (instantiated concretely by $\Q$ and $\R$) and arbitrary abstract gauge groups $(G,\cdot,1,\mathrm{inv})$ equipped with a bi-invariant metric, we establish five formally mechanized pillars:
+\begin{enumerate}
+\item \emph{Exact Small-/Large-Field Partition of Unity and Polymer Representation:} exact product-to-subset expansion $\prod_{b \in \calB}(s_b + \ell_b) = \sum_{\Omega \subseteq \calB}\chi_\Omega^\ell \chi_{\Omega^c}^s$, Boolean partition orthogonality and idempotence, exact connected-component factorization for both block-multiplicative weights and symmetric edge-local pair interactions on arbitrary finite graphs (zero cross-component leakage), Gruber--Kunz one-polymer recursion, alternating Mayer spanning-subgraph expansion, first- and second-order Bonferroni envelopes, and exact Balaban--Dimock $R$-operation normalization invariance.
+\item \emph{Sharpened Finite-Cube Oscillation and Dimension-Independent Discrete $L^2$ Poincar\'e Constants:} a factor-2 sharpened block-averaging oscillation bound $\max_{x \in Q_{L,d}} |A(x)-\bar{A}| \le \frac{d(L-1)}{2}\max_e |\nabla_e A|$ with exact linear-ramp attainment; exact discrete $L^2$ path Poincar\'e constants $C_P(P_2)=\tfrac{1}{2}$ and $C_P(P_3)=1$; a square-root-free algebraic spectral characterization of the irrational gap $\lambda_1(P_4)=2-\sqrt{2}$ purely over $K$ (with exact rational bracket $\tfrac{7}{12} < 2-\sqrt{2} < \tfrac{10}{17}$); a sharp general-$L$ bound $C_P(P_L) \le L^2/8$; and a Cartesian-product tensorization theorem proving that $C_P(Q_{L,d}) = C_P(P_L)$ is strictly independent of dimension $d \ge 1$.
+\item \emph{Axial-Gauge Spanning-Tree Reconstruction and Coercivity (Abelian and Non-Abelian):} exact 2D/3D gauge invariance of plaquette curvatures, the exact 3D discrete Bianchi identity, constructive complete axial spanning-tree gauge fixing reconstructing every non-tree link as an exact sum of enclosed plaquettes with sharp $\ell^\infty$ coercivity $(d-1)(L-1)$ (attained identically) and exact 2D $\ell^2$ coercivity $\tfrac{m_2(m_2+1)}{2}$, lifted directly to non-abelian group holonomies over arbitrary gauge groups $G$ (including $\mathrm{SU}(N_c)$).
+\item \emph{Exact Lattice-Animal Combinatorics, Rational Peierls Thresholds, and Dichotomies:} exact closed-form rooted 3-site animal counts $a_d(3) = 3d(2d-1)$ (proving $a_4(3)=84$ and formally refuting Version~1's illustrative $86$), constructive monotone-animal injection $a_d(k+1) \ge d^k$, Klarner DFS spanning-tree upper envelope $(8d)^k \le ((2d)^3)^k$, algebraic rational Peierls contraction thresholds via quadratic exponential envelopes ($1+x+x^2/2 > C$), and exact formalization of Version~1's $\beta_{\mathrm{LF}}$ and $(M3)$ summability dichotomies.
+\item \emph{Sharp Structural Obstructions:} abelian and non-abelian pure-gauge oscillation obstructions proving that no gauge-unfixed curvature-to-link constant can exist (while axial gauge fixing annihilates every pure-gauge spike identically), entropy-dominated breakdown divergence whenever $d q \ge 1$ (linear at $q=1/d$, exponential for $q>1/d$), and the UV-vs.-IR direction-of-limit asymmetry together with harmonic continuum-direction divergence.
+\end{enumerate}
+All 66 headline theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\leanid{-DwarningAsError=true}, 0~\texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest suite (5/5 suites, 7/7 \leanid{pytest -W error}, including exact rational $\mathrm{SU}(2)$ quaternion holonomies and brute-force BFS lattice-animal enumeration) in the public MIT repository \leanid{lluiseriksson/balaban-dimock-finite-lattice-v2} (tag~\texttt{v1.0.0}).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction, Retraction Ledger, and Formalization Boundary}
+
+\subsection{Context and Motivation}
+In constructive lattice gauge theory, T.~Ba{\l}aban's renormalization-group (RG) programme \cite{Balaban1984I,Balaban1985III,Balaban1987,Balaban1988,Balaban1989I,Balaban1989II} and J.~Dimock's expository reformulation \cite{Dimock2013I,Dimock2013II,Dimock2014III} rely on three recurring finite-lattice structural mechanisms at each blocking step:
+\begin{enumerate}
+\item decomposing a finite block lattice into small-field and large-field regions via an exact partition of unity and factorizing the resulting large-field weights over connected components into a hard-core polymer gas \cite{KoteckyPreiss1986,FernandezProcacci2007};
+\item controlling field oscillations and block-averaging deviations on finite $L^d$ cubes via discrete Poincar\'e inequalities and axial spanning-tree gauge fixing that translates plaquette curvature bounds into uniform link-potential bounds;
+\item balancing per-block Peierls large-field suppression \cite{Peierls1936} against the combinatorial entropy of connected lattice animals \cite{Klarner1967}.
+\end{enumerate}
+
+The archived Version~1 of Record \texttt{ARR-2026-5FCQWZC9RM9TF9DV} attempted to assemble a primary-source traceability package discharging the ultraviolet structural hypotheses $(A1)$, $(A2)$, $(A3)$, and $(B5)$ for four-dimensional $\mathrm{SU}(N_c)$ lattice Yang--Mills theory. As documented in the subsequent series audit across companion records \cite{Eriksson2026LargeField,Eriksson2026DoobGamma,Eriksson2026UVCircuits,Eriksson2026Ledger}, Version~1 mixed genuine finite-lattice mechanics with citation-only transcriptions of deep multi-scale renormalization estimates, stated an unconditional discharge in its original release, contained an erroneous illustrative $d=4, n=3$ lattice-animal count ($86$ instead of $84$), left the size of the large-field suppression constant $\beta_{\mathrm{LF}}$ unresolved, and asserted unconditional super-polynomial $(M3)$ summability from asymptotic freedom without the required profile exponent hypothesis $\theta_0 > 1$.
+
+\subsection{Explicit Retraction and Correction of Version~1}
+This Version~2 is a complete, self-contained mathematical reconstruction. We state explicitly what is \textbf{retracted} and what is \textbf{proved}:
+\begin{itemize}
+\item \textbf{Zero Continuum or Millennium Claims:} No unconditional four-dimensional continuum Yang--Mills existence theorem, no infinite-volume thermodynamic limit, no uniform multi-scale ultraviolet stability across $N \to \infty$ lattice scales, and no Millennium mass-gap claim is asserted or proved in this paper.
+\item \textbf{Retraction of Citation-Only Discharges:} All equation-level citations in Version~1 to non-abelian random-walk propagator bounds, Ward--Takahashi cancellations, non-abelian multi-scale variational minimizers, and infinite-volume cluster expansions remain \emph{unformalized external literature references} (Table~\ref{tab:scope_boundary}); they are NOT treated as discharged theorems here.
+\item \textbf{Explicit Resolution of Four Version~1 Quantitative Defects:}
+  \begin{enumerate}
+  \item \emph{Lattice-animal count ($d=4, n=3$):} Version~1 cited $86$; Theorem~\ref{thm:animals3} and exact BFS enumeration prove $a_d(3) = 3d(2d-1)$, yielding $a_4(3)=84 \neq 86$ (unrooted count $28$).
+  \item \emph{$\beta_{\mathrm{LF}}$ suppression dichotomy (v1 Remark~8.7):} Theorem~\ref{thm:beta_lf} proves algebraically that while $\beta_{\mathrm{LF}}=1$ yields full suppression factor $p_0$, the large-reference reading $\beta_{\mathrm{LF}}=100$ at $p_0=5/2$ forces $1 - \tfrac{2p_0}{1+\beta_{\mathrm{LF}}} = \tfrac{96}{101} > \tfrac{19}{20}$, destroying suppression.
+  \item \emph{$(M3)$ profile summability (v1 Remark~12.1):} Theorems~\ref{thm:harmonic_div}--\ref{thm:invsq_conv} prove exact harmonic divergence $H_{2^k} \ge 1 + k/2$ (refuting v1's unconditional summability at $\theta_0=1, A_0 \le 1$ and $\theta_0 < 1$) contrasted with exact telescoping convergence $S_2(N) \le 2 - 1/N$ at $A_0 \ge 2$.
+  \item \emph{Direction-of-limit asymmetry (v1 Remark~10.4):} Theorems~\ref{thm:uv_ir}--\ref{thm:fsum_div} prove that $(L^p)^{-(N-k)} = 1$ at the physical scale $k=N$ (no IR damping) and that naive asymptotic-freedom remainders $\sum c/k$ diverge logarithmically.
+  \end{enumerate}
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Scope and Formalization Boundary Ledger for \texttt{ARR-2026-5FCQWZC9RM9TF9DV} Version~2. Every proved finite-lattice result maps 1:1 to a zero-Mathlib Lean~4.36.0 declaration and an AST-audited zero-float SymPy/pytest check; open continuum/infinite-volume steps are explicitly fenced off.}
+\label{tab:scope_boundary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.3cm}}
+\toprule
+\textbf{Domain / Claim} & \textbf{Exact Mathematical Status in Version~2} & \textbf{Lean~4.36.0 / SymPy Artifact} & \textbf{Epistemic Tier} \\
+\midrule
+Small/large-field partition \& connected-component factorization & \textbf{PROVED} on arbitrary finite block graphs $\mathrm{Fin}\,n$: product-to-subset expansion, orthogonality, zero cross-edge pair-interaction factorization, Gruber--Kunz recursion, Mayer/Bonferroni envelopes, $R$-operation invariance. & \texttt{SmallLargePolymer} \texttt{Partition.lean} (13 thms); Suite~1 (64/64 $2\times 3$ subsets). & Unconditional finite-lattice theorem \\
+\addlinespace
+Cube averaging \& discrete $L^2$ Poincar\'e constants & \textbf{PROVED} on $Q_{L,d}$ ($L,d \ge 1$): sharp factor-2 bound $d(L-1)/2$ with linear-ramp attainment; exact $C_P(P_2)=\frac{1}{2}$, $C_P(P_3)=1$, algebraic $\lambda_1(P_4)=2-\sqrt{2}$ characterization, general $L^2/8$, dimension-independent cube tensorization. & \texttt{DiscreteCube} \texttt{Oscillation.lean} (14 thms); Suite~2 (exact eigenvalues). & Unconditional finite-lattice theorem \\
+\addlinespace
+Axial-gauge spanning-tree coercivity (abelian \& non-abelian) & \textbf{PROVED} on finite 2D/3D boxes and general $d$-stacks: gauge invariance, 3D discrete Bianchi identity, exact plaquette-sum reconstruction, sharp $(d-1)(L-1)$ attainment, 2D $\ell^2$ coercivity $\frac{m_2(m_2+1)}{2}$, exact non-abelian group holonomy coercivity. & \texttt{AxialGaugeTree} \texttt{Coercivity.lean} (14 thms); Suite~3 (abelian + exact $\mathrm{SU}(2)$). & Unconditional finite-lattice theorem \\
+\addlinespace
+Lattice animals, rational Peierls thresholds \& v1 dichotomies & \textbf{PROVED}: $a_d(3)=3d(2d-1)$ ($a_4(3)=84 \neq 86$), monotone injection $a_d(k+1)\ge d^k$, Klarner DFS $(8d)^k \le ((2d)^3)^k$, rational quadratic Peierls threshold, 4D $x=32 \Rightarrow 512q<1$, $\beta_{\mathrm{LF}}$ and $(M3)$ dichotomies. & \texttt{PeierlsEntropy} \texttt{Thresholds.lean} (13 thms); Suite~4 (BFS enumeration). & Unconditional finite-lattice theorem \\
+\addlinespace
+Pure-gauge \& entropy breakdown obstructions & \textbf{PROVED}: abelian 2D/3D and non-abelian pure-gauge spikes ($F_p\equiv 0$, $|A_e|=M$) + axial annihilation; entropy blow-up at $dq \ge 1$ ($q=1/4$ in 4D); UV-vs.-IR asymmetry \& \texttt{F-SUM} harmonic divergence. & \texttt{SharpObstructions} \texttt{AndBoundary.lean} (12 thms); Suite~5. & Unconditional obstruction / refutation \\
+\addlinespace
+4D continuum YM, non-abelian multi-scale RG, mass gap & \textbf{RETRACTED / OPEN}: non-abelian Ward--Takahashi cancellations, Landau/Coulomb gauge charts on non-linear $\mathrm{SU}(N_c)$ strata, $\beta_{\mathrm{LF}}$ constant derivation in \cite{Balaban1989II}, $N\to\infty$ continuum limit, and infinite-volume mass gap are NOT proved here. & Explicitly fenced outside Lean/SymPy claims. & Open literature / not formalized \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zero-Overlap Differentiation from Companion Records}
+To guarantee zero duplication across the companion lattice-gauge portfolio:
+\begin{itemize}
+\item \cite{Eriksson2026LargeField} analyzes $\mathfrak{su}(N_c)$ Lie-algebra chart geometry, reflection-positivity tail bounds, and 2D character positivity; it does not treat connected-component pair-interaction factorization, cube Poincar\'e tensorization, or non-abelian axial spanning-tree reconstruction.
+\item \cite{Eriksson2026DoobGamma} studies non-product Doob exposure filtrations, Marton--Samson $\Gamma$ coupling matrices, and exposure-order asymmetry; it consumes polymer bounds rather than proving small-/large-field factorization, discrete cube Poincar\'e constants, or axial-gauge coercivity.
+\item \cite{Eriksson2026UVCircuits} develops coupled small-/large-field trapping recurrences for RG circuits; it does not treat finite-graph polymer factorization, $L^2$ cube Poincar\'e spectra, or pure-gauge vs.\ axial-gauge coercivity.
+\end{itemize}
+
+\section{Exact Small-/Large-Field Partition of Unity and Connected-Polymer Representation}
+
+Throughout, let $K$ be any linearly ordered field (equipped with decidable order when absolute values $|a| = \max(a,-a)$ appear). All finite sums over $\mathrm{Fin}\,n$ and all subset sums over $\Omega : \mathrm{Fin}\,n \to \mathrm{Bool}$ are defined purely algebraically without measure-theoretic or floating-point approximations.
+
+\subsection{Small-/Large-Field Sector Algebra}
+Given block weights $s, \ell : \mathrm{Fin}\,n \to K$ representing small-field and large-field block indicators $(\chi_b^s, \chi_b^\ell)$, define the sector weight of a large-field region $\Omega \subseteq \mathrm{Fin}\,n$ by
+\[
+W_{s,\ell}(\Omega) \;:=\; \prod_{b \in \Omega} \ell_b \prod_{b \notin \Omega} s_b.
+\]
+
+\begin{theorem}[Small-/Large-Field Product-to-Subset Expansion and Partition of Unity]
+\label{thm:partition_unity}
+For every $n \in \N$ and arbitrary $s, \ell : \mathrm{Fin}\,n \to K$:
+\begin{enumerate}
+\item \emph{Product-to-subset expansion:} $\displaystyle \prod_{b=0}^{n-1} (s_b + \ell_b) = \sum_{\Omega \subseteq \mathrm{Fin}\,n} W_{s,\ell}(\Omega)$.
+\item \emph{Boolean partition of unity:} If $s_b + \ell_b = 1$ for all $b$, then $\sum_{\Omega \subseteq \mathrm{Fin}\,n} W_{s,\ell}(\Omega) = 1$.
+\item \emph{Sector orthogonality:} If $s_b \ell_b = 0$ for all $b$ and $\Omega_1 \neq \Omega_2$, then $W_{s,\ell}(\Omega_1)\,W_{s,\ell}(\Omega_2) = 0$.
+\item \emph{Sector idempotence:} If $s_b^2 = s_b$ and $\ell_b^2 = \ell_b$ for all $b$, then $W_{s,\ell}(\Omega)^2 = W_{s,\ell}(\Omega)$.
+\item \emph{Finite-measure sector decomposition:} For any finite configuration space $\mathrm{Fin}\,m$ with weights $\mu : \mathrm{Fin}\,m \to K$ and block partitions satisfying $s(x,b)+\ell(x,b)=1$,
+\[
+\sum_{x=0}^{m-1} \mu(x) \;=\; \sum_{\Omega \subseteq \mathrm{Fin}\,n} \sum_{x=0}^{m-1} \mu(x)\,W_{s(x),\ell(x)}(\Omega).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows by induction on $n$: splitting $\sum_{\Omega \subseteq \mathrm{Fin}\,(n+1)}$ according to $\Omega(n) \in \{\mathrm{false},\mathrm{true}\}$ pulls out $s_n$ and $\ell_n$ respectively, giving $\sum_{\Omega'} W_{s,\ell}(\Omega')\,(s_n + \ell_n)$. Part~(2) substitutes $s_b+\ell_b = 1$ into Part~(1). For Part~(3), if $\Omega_1(b_0) \neq \Omega_2(b_0)$ then the $b_0$-th factor of $W_{s,\ell}(\Omega_1) W_{s,\ell}(\Omega_2)$ equals $s_{b_0}\ell_{b_0} = 0$, annihilating the product. Part~(4) applies factorwise multiplication. Part~(5) follows by induction on $m$ using linearity of the subset sum and Part~(2). (Lean: \leanid{small_large_partition_of_unity_expansion} through \leanid{finite_measure_sector_decomposition}.)
+\end{proof}
+
+\subsection{Exact Connected-Component Factorization}
+Let $\mathrm{adj} : \mathrm{Fin}\,n \times \mathrm{Fin}\,n \to \mathrm{Bool}$ be a block-adjacency relation. A family $C_0,\dots,C_{k-1} \subseteq \mathrm{Fin}\,n$ is a \emph{connected-component decomposition} of $\Omega \subseteq \mathrm{Fin}\,n$ relative to $\mathrm{adj}$ if (i) $\Omega = \bigsqcup_{r=0}^{k-1} C_r$ is a disjoint cover, and (ii) whenever $r_1 \neq r_2$, $i \in C_{r_1}$, and $j \in C_{r_2}$, we have $\mathrm{adj}(i,j) = \mathrm{false}$.
+
+\begin{theorem}[Connected-Component Factorization of Block and Pair-Interaction Weights]
+\label{thm:component_factorization}
+Let $C_0,\dots,C_{k-1}$ be a connected-component decomposition of $\Omega \subseteq \mathrm{Fin}\,n$ relative to $\mathrm{adj}$.
+\begin{enumerate}
+\item For any block-multiplicative weight $W(S) := \prod_{i \in S} w_i$,
+\[
+W(\Omega) \;=\; \prod_{r=0}^{k-1} W(C_r).
+\]
+\item For any edge-local pair interaction $\psi : \mathrm{Fin}\,n \times \mathrm{Fin}\,n \to K$ satisfying $\psi(i,j) = 1$ whenever $\mathrm{adj}(i,j)=\mathrm{false}$, the total interaction $\Psi(S) := \prod_{i,j \in S} \psi(i,j)$ factorizes with zero cross-component leakage:
+\[
+\Psi(\Omega) \;=\; \prod_{r=0}^{k-1} \Psi(C_r).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Swapping the outer product over $r \in \mathrm{Fin}\,k$ with the inner product over $i \in \mathrm{Fin}\,n$ (and $(i,j) \in \mathrm{Fin}\,n \times \mathrm{Fin}\,n$ in Part~(2)) reduces each identity to a pointwise equality. For Part~(2), if $i \notin \Omega$ or $j \notin \Omega$ then every component factor is $1$. If $i \in C_{r_i}$ and $j \in C_{r_j}$ with $r_i = r_j$, then the unique active factor at $r = r_i$ contributes $\psi(i,j)$ while all $r \neq r_i$ contribute $1$. If $r_i \neq r_j$, no single component contains both $i$ and $j$ (so the right-hand side is $1$), while the no-cross-edge hypothesis gives $\mathrm{adj}(i,j)=\mathrm{false}$ and hence $\psi(i,j)=1$ on the left-hand side. (Lean: \leanid{connected_component_weight_factorization}, \leanid{edge_local_interaction_component_factorization}.)
+\end{proof}
+
+\subsection{Hard-Core Polymer Gas, Mayer Expansion, and \texorpdfstring{$R$}{R}-Operation Stability}
+On a finite polymer set $\mathrm{Fin}\,m$ with compatibility relation $\mathrm{compat} : \mathrm{Fin}\,m \times \mathrm{Fin}\,m \to \mathrm{Bool}$ and activities $z : \mathrm{Fin}\,m \to K$, define the hard-core indicator
+\[
+I_{\mathrm{hc}}(S) \;:=\; \prod_{\substack{i < j \\ i,j \in S}} \mathbf{1}_{\mathrm{compat}(i,j)},
+\qquad
+Z_m(\mathrm{compat}; z) \;:=\; \sum_{S \subseteq \mathrm{Fin}\,m} I_{\mathrm{hc}}(S) \prod_{i \in S} z_i.
+\]
+
+\begin{theorem}[Gruber--Kunz Recursion, Mayer/Bonferroni Bounds, and $R$-Operation Stability]
+\label{thm:polymer_mayer}
+\leavevmode
+\begin{enumerate}
+\item \emph{One-polymer conditioning recursion:} Separating $S \ni m$ from $S \not\ni m$ gives
+\[
+Z_{m+1}(\mathrm{compat}; z) \;=\; Z_m(\mathrm{compat}; z_{\setminus m}) \;+\; z_m\,Z_m(\mathrm{compat}; z_{\mathrm{compat}(m)}),
+\]
+where $(z_{\mathrm{compat}(m)})_i := z_i$ if $\mathrm{compat}(i,m)$ and $0$ otherwise.
+\item \emph{Alternating Mayer spanning-subgraph expansion:} For arbitrary edge weights $I : \mathrm{Fin}\,E \to K$,
+\[
+\prod_{e=0}^{E-1} (1 - I_e) \;=\; \sum_{H \subseteq \mathrm{Fin}\,E} \prod_{e \in H} (-I_e).
+\]
+\item \emph{Bonferroni sandwich:} If $0 \le I_e \le 1$ for all $e \in \mathrm{Fin}\,E$, then
+\[
+1 - \sum_{e=0}^{E-1} I_e \;\le\; \prod_{e=0}^{E-1} (1 - I_e) \;\le\; 1 - \sum_{e=0}^{E-1} I_e + \sum_{0 \le e_1 < e_2 < E} I_{e_1} I_{e_2}.
+\]
+\item \emph{Balaban--Dimock $R$-operation normalization and perturbation stability:} If sector weights $Z_{\mathrm{orig}}(\Omega)$ are replaced by regularized substitutes $Z_{\mathrm{reg}}(\Omega)$ satisfying $|Z_{\mathrm{reg}}(\Omega) - Z_{\mathrm{orig}}(\Omega)| \le \varepsilon(\Omega)$ for all $\Omega \subseteq \mathrm{Fin}\,n$, then
+\[
+\Bigl|\sum_\Omega Z_{\mathrm{reg}}(\Omega) - \sum_\Omega Z_{\mathrm{orig}}(\Omega)\Bigr| \;\le\; \sum_\Omega \varepsilon(\Omega),
+\]
+and exact sector normalization ($\varepsilon \equiv 0$) preserves the partition function identically.
+\item \emph{Monotonicity and large-field envelope:} For $0 \le z_i \le z'_i$, $Z_m(\mathrm{compat}; z) \le Z_m(\mathrm{compat}; z') \le \prod_{i=0}^{m-1} (1 + z'_i)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) factors the incompatibility checks against the final polymer $m$ out of $I_{\mathrm{hc}}(S \cup \{m\})$ and absorbs them into the masked activity vector $z_{\mathrm{compat}(m)}$. Part~(2) applies Theorem~\ref{thm:partition_unity}(1) with $s_e = 1, \ell_e = -I_e$. Part~(3) follows by induction on $E$ using non-negativity of $1 - I_E$, $(\sum_{e<E} I_e)I_E \ge 0$, and $(\sum_{e_1<e_2<E} I_{e_1} I_{e_2}) I_E \ge 0$. Part~(4) applies linearity and the triangle inequality over $\sum_\Omega$. Part~(5) uses $0 \le I_{\mathrm{hc}}(S) \le 1$ and Theorem~\ref{thm:partition_unity}(1). (Lean: \leanid{polymer_gas_one_step_recursion} through \leanid{polymer_partition_monotone_and_large_field_envelope}.)
+\end{proof}
+
+\section{Finite-Cube Discrete Oscillation, Averaging, and Dimension-Independent Poincar\'e Constants}
+
+Let $Q_{L,d} := \{0,1,\dots,L-1\}^d$ denote the finite $d$-dimensional block cube of side $L \ge 1$, with block average $\bar{A} := L^{-d} \sum_{x \in Q_{L,d}} A(x)$, variance sum $\Var_{Q_{L,d}}^{\Sigma}(A) := \sum_{x \in Q_{L,d}} (A(x)-\bar{A})^2$, and nearest-neighbor Dirichlet energy $\calE_{Q_{L,d}}(A) := \sum_{e=(u,v) \in E(Q_{L,d})} (A(v)-A(u))^2$.
+
+\subsection{Factor-2 Sharpened Cube Block-Averaging Oscillation}
+A naive diameter argument on $Q_{L,d}$ yields $|A(x) - \bar{A}| \le \max_{y} |A(x)-A(y)| \le d(L-1)M$ when $|\nabla_e A| \le M$. We prove that the exact sharp constant for deviation from the block average is strictly smaller by a factor of~$2$.
+
+\begin{theorem}[Sharpened Cube Averaging Oscillation Bound and Exact Attainment]
+\label{thm:cube_osc}
+Let $d \ge 0$, $L \ge 1$, and $A : Q_{L,d} \to K$ satisfy $|\nabla_e A| \le M$ ($M \ge 0$) on every nearest-neighbor bond $e \in E(Q_{L,d})$. Then:
+\begin{enumerate}
+\item \emph{Pairwise oscillation:} For all $x, y \in Q_{L,d}$, $|A(x) - A(y)| \le d(L-1)M$.
+\item \emph{Factor-2 sharpened averaging bound:} For every $x \in Q_{L,d}$,
+\[
+|A(x) - \bar{A}| \;\le\; \frac{d(L-1)}{2}\,M.
+\]
+\item \emph{Exact attainment:} On the linear ramp $A_{\mathrm{ramp}}(x_1,\dots,x_d) := \sum_{\mu=1}^d x_\mu$ (which satisfies $|\nabla_e A_{\mathrm{ramp}}| = 1$), the mean is $\bar{A}_{\mathrm{ramp}} = \frac{d(L-1)}{2}$ and the corner $x = (0,\dots,0)$ attains
+\[
+|A_{\mathrm{ramp}}(0) - \bar{A}_{\mathrm{ramp}}| \;=\; \frac{d(L-1)}{2}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In $d=1$, telescoping along the path gives $|f(x)-f(y)| \le |x-y| M$. Summing over $y \in \{0,\dots,L-1\}$ yields the exact quadratic distance sum
+\[
+2 \sum_{y=0}^{L-1} |y - x| \;=\; x(x+1) + (L-1-x)(L-x) \;=\; L(L-1) - 2x(L-1-x) \;\le\; L(L-1),
+\]
+whence $|f(x)-\bar{f}| \le \frac{1}{L}\sum_y |f(x)-f(y)| \le \frac{L-1}{2} M$. For general $d$, proceed by induction on $d$: let $g(c) := \overline{A(\cdot,c)}$ be the slice mean at last coordinate $c \in \mathrm{Fin}\,L$. Because averaging over the $(d-1)$-slice is non-expansive on nearest-neighbor differences along the $d$-th axis, $|g(c+1)-g(c)| \le M$. Splitting $A(x',c) - \bar{A} = (A(x',c)-g(c)) + (g(c)-\bar{g})$ and applying the inductive hypothesis and the $1$D result gives $\frac{(d-1)(L-1)}{2}M + \frac{L-1}{2}M = \frac{d(L-1)}{2}M$. Part~(3) evaluates $\sum_{i=0}^{L-1} i = \frac{L(L-1)}{2}$ inductively across coordinates. (Lean: \leanid{path_pairwise_oscillation_bound} through \leanid{cube_averaging_exact_attainment}.)
+\end{proof}
+
+\subsection{Exact Discrete \texorpdfstring{$L^2$}{L2} Path Poincar\'e Constants (\texorpdfstring{$L=2,3,4$}{L=2,3,4} and General \texorpdfstring{$L$}{L})}
+\begin{theorem}[Exact Spectral Path Poincar\'e Constants and General-$L$ Sharp $L^2/8$ Bound]
+\label{thm:path_poincare}
+Over any linearly ordered field $K$:
+\begin{enumerate}
+\item \emph{Lagrange identity:} For all $L \ge 1$ and $f : \mathrm{Fin}\,L \to K$, $2L\,\Var_{P_L}^{\Sigma}(f) = \sum_{x,y=0}^{L-1} (f(x)-f(y))^2$.
+\item \emph{Exact $L=2$ ($C_P(P_2)=\tfrac{1}{2}$):} $\Var_{P_2}^{\Sigma}(f) = \tfrac{1}{2}\calE_{P_2}(f)$ identically.
+\item \emph{Sharp $L=3$ ($C_P(P_3)=1$):} $\calE_{P_3}(f) - \Var_{P_3}^{\Sigma}(f) = \tfrac{1}{3}(f_0 - 2f_1 + f_2)^2 \ge 0$, with equality iff $f$ is affine (attained by $(-1,0,1)$).
+\item \emph{Exact algebraic characterization for $L=4$ ($\lambda_1(P_4)=2-\sqrt{2}$):} For any $\lambda \in K$ with $\lambda < 1$:
+  \begin{itemize}
+  \item if $\lambda^2 - 4\lambda + 2 \ge 0$ (i.e.\ $\lambda \le 2-\sqrt{2}$, e.g.\ $\lambda = \tfrac{7}{12}$), then $\lambda \Var_{P_4}^{\Sigma}(f) \le \calE_{P_4}(f)$ for all $f : \mathrm{Fin}\,4 \to K$;
+  \item if $\lambda^2 - 4\lambda + 2 < 0$ (i.e.\ $2-\sqrt{2} < \lambda < 1$, e.g.\ $\lambda = \tfrac{10}{17}$), then the rational witness $f_\lambda = (1,\, 1-\lambda,\, -(1-\lambda),\, -1)$ satisfies $\calE_{P_4}(f_\lambda) - \lambda \Var_{P_4}^{\Sigma}(f_\lambda) = 2(1-\lambda)(\lambda^2 - 4\lambda + 2) < 0$.
+  \end{itemize}
+\item \emph{General-$L$ bound ($C_P(P_L) \le L^2/8$):} For every $L \ge 2$ and every $f : \mathrm{Fin}\,L \to K$,
+\[
+\Var_{P_L}^{\Sigma}(f) \;\le\; \frac{L^2}{8}\,\calE_{P_L}(f),
+\]
+which is exact at $L=2$ and strictly sharper than $(L^2-1)/6$ for all $L \ge 3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts~(1)--(3) follow by direct algebraic expansion. For Part~(4), introduce the orthogonal coordinates $u = f_0 - f_3$, $v = f_1 - f_2$, and $w = (f_0+f_3)-(f_1+f_2)$, in which completing the square yields the exact identity over $K$:
+\[
+\calE_{P_4}(f) - \lambda \Var_{P_4}^{\Sigma}(f) \;=\; \frac{1-\lambda}{2}\Bigl(u - \frac{v}{1-\lambda}\Bigr)^2 + \frac{\lambda^2-4\lambda+2}{2(1-\lambda)}\,v^2 + \frac{2-\lambda}{4}\,w^2.
+\]
+For $\lambda < 1$ and $\lambda^2 - 4\lambda + 2 \ge 0$, every coefficient is non-negative; for $\lambda^2 - 4\lambda + 2 < 0$, setting $u=2, v=2(1-\lambda), w=0$ annihilates the first and third squares and yields $2(1-\lambda)(\lambda^2-4\lambda+2) < 0$.
+
+For Part~(5), combine Part~(1) with symmetry $\sum_{a,b}(f_a-f_b)^2 = 2\sum_{a<b}(f_b-f_a)^2$ and Cauchy--Schwarz on each path segment: $(f_b-f_a)^2 = (\sum_{k=a}^{b-1}\Delta_k)^2 \le (b-a)\sum_{k=a}^{b-1}\Delta_k^2$. Swapping the sums assigns edge $k \in \{0,\dots,L-2\}$ the exact multiplicity weight
+\[
+\sum_{a=0}^{k}\sum_{b=k+1}^{L-1}(b-a) \;=\; \frac{L(k+1)(L-1-k)}{2}.
+\]
+Since $(k+1) + (L-1-k) = L$, the arithmetic-geometric inequality $4(k+1)(L-1-k) \le L^2$ bounds each edge weight by $L^3/8$; dividing by $L$ gives $\Var_{P_L}^{\Sigma}(f) \le \frac{L^2}{8}\calE_{P_L}(f)$. (Lean: \leanid{lagrange_variance_pairwise_identity} through \leanid{path_poincare_general_L_bound}.)
+\end{proof}
+
+\subsection{Cartesian-Product Tensorization and Dimension-Independent Cube Poincar\'e}
+\begin{theorem}[Dimension-Independent Cube Poincar\'e Constant]
+\label{thm:cube_poincare}
+If $P_L$ ($L \ge 1$) satisfies $\Var_{P_L}^{\Sigma}(g) \le C\,\calE_{P_L}(g)$ for all $g : \mathrm{Fin}\,L \to K$ ($C \ge 0$), then for \emph{every} dimension $d \ge 0$ and every $A : Q_{L,d} \to K$,
+\[
+\Var_{Q_{L,d}}^{\Sigma}(A) \;\le\; C\,\calE_{Q_{L,d}}(A)
+\]
+with the \emph{exact same} dimension-independent constant $C$. In particular, $C_P(Q_{L,d}) = \tfrac{1}{2}$ for $L=2$, $C_P(Q_{L,d}) = 1$ for $L=3$, $\tfrac{17}{10} < C_P(Q_{L,d}) < \tfrac{12}{7}$ for $L=4$, and $C_P(Q_{L,d}) \le L^2/8$ for all $L \ge 2$ and all $d \ge 1$.
+\end{theorem}
+\begin{proof}
+Induct on $d$. Setting $g(c) := \overline{A(\cdot,c)}$ and $\mu := \bar{A} = \bar{g}$, the exact law of total variance decomposes
+\[
+\Var_{Q_{L,d+1}}^{\Sigma}(A) \;=\; \sum_{c=0}^{L-1} \Var_{Q_{L,d}}^{\Sigma}(A(\cdot,c)) \;+\; L^d\,\Var_{P_L}^{\Sigma}(g).
+\]
+By induction, the first term is bounded by $C\sum_c \calE_{Q_{L,d}}(A(\cdot,c))$. By the $1$D Poincar\'e hypothesis and Cauchy--Schwarz on each slice difference,
+\[
+L^d\,(g(c+1)-g(c))^2 \;=\; L^{-d}\Bigl(\sum_{x \in Q_{L,d}}(A(x,c+1)-A(x,c))\Bigr)^2 \;\le\; \sum_{x \in Q_{L,d}}(A(x,c+1)-A(x,c))^2,
+\]
+so $L^d\,\Var_{P_L}^{\Sigma}(g) \le C\sum_{x}\calE_{P_L}(A(x,\cdot))$. Summing both inequalities yields $C\,\calE_{Q_{L,d+1}}(A)$. (Lean: \leanid{cartesian_product_poincare_tensorization}, \leanid{cube_poincare_dimension_independent}.)
+\end{proof}
+
+We also verify the elementary analytic supremum-to-oscillation bridge used in Version~1 Eq.~(6): if $|F(U)| \le M$ ($M \ge 0$), then $|F(U)-F(U')| \le 2M$, with exact factor-2 attainment at $F(\pm 1) = \pm M$ (Lean: \leanid{analytic_sup_to_oscillation_factor_two}). Figure~\ref{fig:cube_poincare} illustrates Theorems~\ref{thm:cube_osc}--\ref{thm:cube_poincare}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_cube_oscillation_and_poincare.pdf}
+\caption{Finite-cube oscillation and discrete $L^2$ Poincar\'e constants on $Q_{L,d}$. (a)~Factor-2 sharpened block-averaging bound $\frac{d(L-1)}{2}$ (attained by the linear ramp) vs.\ the diameter bound $d(L-1)$. (b)~Dimension-independent cube Poincar\'e constants $C_P(Q_{L,d}) = C_P(P_L)$ comparing the exact Neumann spectrum, our proved $L^2/8$ bound, and $(L^2-1)/6$, with the exact rational $L=4$ bracket $\tfrac{17}{10} < 1+\tfrac{\sqrt{2}}{2} < \tfrac{12}{7}$.}
+\label{fig:cube_poincare}
+\end{figure}
+
+\section{Axial-Gauge Spanning-Tree Reconstruction and Curvature-to-Link Coercivity}
+
+We now prove the gauge-theoretic core translating plaquette field-strength bounds into link-potential bounds on finite cubes, both for linearized abelian fields in 2D/3D/$d$D and for exact non-abelian group holonomies over arbitrary gauge groups $G$ (including $\mathrm{SU}(N_c)$).
+
+\subsection{2D and 3D Abelian Axial-Gauge Coercivity and Bianchi Identity}
+On a finite 2D rectangle $R_{m_1,m_2} := \mathrm{Fin}\,(m_1+1) \times \mathrm{Fin}\,(m_2+1)$, a link $1$-form $A=(A_x, A_y)$ transforms under $g : R_{m_1,m_2} \to K$ via $A_x^g(x,y) = A_x(x,y) + g(x+1,y) - g(x,y)$ and $A_y^g(x,y) = A_y(x,y) + g(x,y+1) - g(x,y)$, with elementary plaquette curvature
+\[
+F_{12}(A)(x,y) \;:=\; A_x(x,y) + A_y(x+1,y) - A_x(x,y+1) - A_y(x,y).
+\]
+Analogously, on a 3D box $B_{m_1,m_2,m_3}$ with links $(A_x, A_y, A_z)$, define the three plaquette planes $F_{12}, F_{13}, F_{23}$.
+
+\begin{theorem}[2D/3D Complete Axial-Gauge Reconstruction, Bianchi Identity, and Sharp Coercivity]
+\label{thm:axial_abelian}
+\leavevmode
+\begin{enumerate}
+\item \emph{Gauge invariance and 3D discrete Bianchi identity:} Plaquette curvatures are identically gauge invariant ($F(A^g) = F(A)$ in 2D and 3D), and on every elementary 3-cell $(x,y,z)$,
+\begin{align*}
+\bigl(F_{23}(x+1,y,z)-F_{23}(x,y,z)\bigr) &- \bigl(F_{13}(x,y+1,z)-F_{13}(x,y,z)\bigr) \\
+&+ \bigl(F_{12}(x,y,z+1)-F_{12}(x,y,z)\bigr) \;=\; 0.
+\end{align*}
+\item \emph{Constructive 2D axial gauge and sharp $\ell^\infty/\ell^2$ coercivity:} Defining the spanning-tree path integral $g(x,y) := -\bigl(\sum_{i=0}^{x-1} A_x(i,0) + \sum_{j=0}^{y-1} A_y(x,j)\bigr)$ yields $A_y^g \equiv 0$, $A_x^g(\cdot,0) \equiv 0$, and the exact plaquette-sum reconstruction
+\[
+A_x^g(x,y) \;=\; -\sum_{j=0}^{y-1} F_{12}(A)(x,j).
+\]
+Hence if $|F_{12}(A)| \le F_{\max}$ ($F_{\max} \ge 0$), then $|A_x^g(x,y)| \le m_2 F_{\max}$ (attained identically at $y=m_2$ on constant unit curvature $F_{12} \equiv 1$), and on every column $x$,
+\[
+\sum_{y=0}^{m_2} \bigl(A_x^g(x,y)\bigr)^2 \;\le\; \frac{m_2(m_2+1)}{2} \sum_{j=0}^{m_2-1} F_{12}(A)(x,j)^2.
+\]
+\item \emph{Constructive 3D axial gauge and sharp coercivity:} Defining $g(x,y,z) := -\bigl(\sum_{i<x} A_x(i,0,0) + \sum_{j<y} A_y(x,j,0) + \sum_{k<z} A_z(x,y,k)\bigr)$ sets $A_z^g \equiv 0$, $A_y^g(\cdot,\cdot,0) \equiv 0$, $A_x^g(\cdot,0,0) \equiv 0$, and reconstructs
+\[
+A_y^g(x,y,z) = -\sum_{k=0}^{z-1} F_{23}(x,y,k), \qquad
+A_x^g(x,y,z) = -\sum_{k=0}^{z-1} F_{13}(x,y,k) - \sum_{j=0}^{y-1} F_{12}(x,j,0).
+\]
+Thus $|A_y^g| \le m_3 F_{\max}$ and $|A_x^g| \le (m_2+m_3) F_{\max}$ ($= 2(L-1)F_{\max}$ on an $L^3$ cube), attained identically at $(0,m_2,m_3)$ when $F_{12}=F_{13}=1, F_{23}=0$. More generally, summing $d-1$ coordinate-swept plaquette stacks of length $L-1$ yields $|A^g(e)| \le (d-1)(L-1)F_{\max}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Gauge invariance and the 3D Bianchi identity are exact telescoping cancellations of edge potentials. In 2D, telescoping $g(x,y+1)-g(x,y) = -A_y(x,y)$ and $g(x+1,0)-g(x,0) = -A_x(x,0)$ proves tree vanishing; inserting $A_y^g \equiv 0$ into $F_{12}(A^g)(x,j) = F_{12}(A)(x,j)$ gives the step relation $A_x^g(x,j+1) = A_x^g(x,j) - F_{12}(A)(x,j)$, whose induction yields the plaquette-sum reconstruction. Applying Cauchy--Schwarz to each $A_x^g(x,y)$ gives $(A_x^g(x,y))^2 \le y\sum_{j<y} F_{12}(x,j)^2 \le y\sum_{j<m_2} F_{12}(x,j)^2$, and summing $\sum_{y=0}^{m_2} y = \frac{m_2(m_2+1)}{2}$ yields the $\ell^2$ bound. The 3D proof follows identically by first sweeping along $y$ at $z=0$ via $F_{12}$ and then sweeping upward in $z$ via $F_{23}$ and $F_{13}$. (Lean: \leanid{plaq2D_gauge_invariant} through \leanid{general_d_cube_axial_coercivity_bound}.)
+\end{proof}
+
+\subsection{Exact Non-Abelian Group Holonomy Axial-Gauge Coercivity}
+Crucially, axial-gauge coercivity is not restricted to linearized abelian potentials. Let $(G,\cdot,1,\mathrm{inv})$ be an arbitrary (possibly non-abelian) group equipped with a bi-invariant distance to identity $\dist : G \to K$ satisfying $\dist(1)=0$, $\dist(a^{-1}) = \dist(a)$, $\dist(ab) \le \dist(a)+\dist(b)$, and $\dist(gag^{-1}) = \dist(a)$ (for $\mathrm{SU}(N_c)$, both the Riemannian geodesic distance and the chordal Frobenius metric $\|U - I\|_F$ satisfy these axioms identically).
+
+Given non-abelian link variables $U = (U_x, U_y)$ on $R_{m_1,m_2}$, gauge transformations act by $U_x^g(x,y) = g(x,y)\,U_x(x,y)\,g(x+1,y)^{-1}$ and $U_y^g(x,y) = g(x,y)\,U_y(x,y)\,g(x,y+1)^{-1}$, with oriented plaquette holonomy
+\[
+P(U)(x,y) \;:=\; U_x(x,y)\,U_y(x+1,y)\,U_x(x,y+1)^{-1}\,U_y(x,y)^{-1}.
+\]
+
+\begin{theorem}[Non-Abelian Axial-Gauge Holonomy-to-Link Coercivity]
+\label{thm:nonabelian_axial}
+Let $G$ be any gauge group with bi-invariant distance $\dist : G \to K$, and let $U$ be a link configuration on $R_{m_1,m_2}$ with $\dist(P(U)(x,y)) \le P_{\max}$ ($P_{\max} \ge 0$) for all plaquettes.
+\begin{enumerate}
+\item \emph{Exact gauge covariance and norm invariance:} For every gauge transformation $g$, $P(U^g)(x,y) = g(x,y)\,P(U)(x,y)\,g(x,y)^{-1}$ and hence $\dist(P(U^g)(x,y)) = \dist(P(U)(x,y))$.
+\item \emph{Constructive non-abelian spanning-tree fixing:} Setting
+\[
+g(x,y) \;:=\; \Bigl(\prod_{i=0}^{x-1} U_x(i,0)\Bigr)\Bigl(\prod_{j=0}^{y-1} U_y(x,j)\Bigr)
+\]
+(left-to-right path-ordered product) fixes $U_y^g(x,y) = 1$ for all $(x,y)$ and $U_x^g(x,0) = 1$ for all $x$.
+\item \emph{Non-abelian holonomy coercivity:} In this gauge, $U_x^g(x,y+1) = P(U^g)(x,y)^{-1}\,U_x^g(x,y)$, and therefore
+\[
+\dist\bigl(U_x^g(x,y)\bigr) \;\le\; y\,P_{\max} \;\le\; m_2\,P_{\max}
+\]
+for every link $(x,y)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) cancels internal $g$-factors pairwise around the plaquette and applies bi-invariance $\dist(gag^{-1}) = \dist(a)$. Part~(2) cancels path prefixes directly from the group axioms (verified in Lean~4 using \emph{zero} axioms!). For Part~(3), substituting $U_y^g \equiv 1$ into $P(U^g)(x,y)$ yields $P(U^g)(x,y) = U_x^g(x,y)\,U_x^g(x,y+1)^{-1}$, hence $U_x^g(x,y+1) = P(U^g)(x,y)^{-1}\,U_x^g(x,y)$. By induction on $y$ using subadditivity, inversion symmetry, and Part~(1), $\dist(U_x^g(x,y+1)) \le \dist(P(U)(x,y)) + \dist(U_x^g(x,y)) \le (y+1)P_{\max}$. (Lean: \leanid{nonabelian_plaquette_gauge_covariance} through \leanid{nonabelian_axial_gauge_holonomy_coercivity}; SymPy Suite~3 verifies this on non-commuting rational Pythagorean-quadruple $\mathrm{SU}(2)$ quaternions.)
+\end{proof}
+
+\section{Lattice-Animal Combinatorics, Rational Peierls Thresholds, and Version~1 Dichotomies}
+
+\subsection{Exact Lattice-Animal Enumeration and Constructive Bounds}
+Let $a_d(n)$ denote the number of rooted connected $n$-site subsets (lattice animals) of $\Z^d$ containing the origin $0$.
+
+\begin{theorem}[Exact Rooted 3-Site Count, Monotone Lower Bound, and Klarner Upper Envelope]
+\label{thm:animals3}
+\leavevmode
+\begin{enumerate}
+\item \emph{Exact size-3 formula and v1 correction:} For every dimension $d \ge 1$,
+\[
+a_d(3) \;=\; \binom{2d}{2} + 2d(2d-1) \;=\; 3d(2d-1).
+\]
+In particular, $a_1(3)=3$, $a_2(3)=18$, $a_3(3)=45$, and $a_4(3)=84 \neq 86$ (formally correcting Version~1's erroneous $86$; the unrooted translation-class count in $d=4$ is $84/3 = 28$).
+\item \emph{Constructive exponential lower bound ($a_d(k+1) \ge d^k$):} Mapping each monotone step sequence $s : \mathrm{Fin}\,k \to \mathrm{Fin}\,d$ to the set of visited sites $\{v_t(s) : 0 \le t \le k\} \subset \N^d$ (where $v_{t+1} = v_t + e_{s(t)}$) produces $k+1$ pairwise distinct sites ($\|v_t\|_1 = t$) and is strictly injective from $(\mathrm{Fin}\,d)^k$ into rooted $(k+1)$-site animals of $\Z^d$. Hence $a_d(n) \ge d^{n-1}$ for all $d, n \ge 1$.
+\item \emph{Klarner / Balaban--Dimock DFS spanning-tree upper envelope:} Encoding a rooted spanning tree of $k$ edges in $\Z^d$ by a $2k$-step DFS walk (binary forward/backtrack bitstring of length $2k$, with $k$ forward directions in $\{1,\dots,2d\}$) satisfies $4^k (2d)^k = (8d)^k \le ((2d)^3)^k$ for all $d \ge 1$, recovering the Balaban--Dimock Lemma~C.1 base $C_{\mathrm{anim}} = (2d)^3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For Part~(1), any connected 3-site animal containing $0$ in the bipartite graph $\Z^d$ has either $\deg(0)=2$ ($\binom{2d}{2} = d(2d-1)$ choices) or $\deg(0)=1$ ($2d$ choices of neighbor $v$, then $2d-1$ choices of $w \sim v, w \neq 0$; bipartiteness guarantees $w \not\sim 0$ and uniqueness of $v$). For Part~(2), $\|v_t(s)\|_1 = t$ implies both self-avoidance and unique recovery of the ordered trajectory $v_0, v_1, \dots, v_k$ from the unordered set of visited sites, whence $v_{t+1}-v_t$ recovers $s(t)$ uniquely. Part~(3) is direct natural-number arithmetic using $d^2 \ge 1$. (Lean: \leanid{rooted_animals_size3_exact_and_v1_correction} through \leanid{klarner_dfs_entropy_upper_identity}; exact BFS counts in Table~\ref{tab:animals}.)
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact rooted lattice-animal counts $a_d(n)$ verified by brute-force BFS enumeration (Suite~4) against our constructive monotone lower bound $d^{n-1}$, Klarner DFS upper bound $(8d)^{n-1}$, and Balaban--Dimock base $((2d)^3)^{n-1}$. Highlighted entry $a_4(3)=84$ formally corrects Version~1's $86$.}
+\label{tab:animals}
+\begin{tabular}{cccccc}
+\toprule
+Dimension $d$ & Size $n$ & Lower $d^{n-1}$ & Exact $a_d(n)$ & DFS $(8d)^{n-1}$ & BD $((2d)^3)^{n-1}$ \\
+\midrule
+1 & 3 & 1 & 3 & 64 & 64 \\
+2 & 3 & 4 & 18 & 256 & 4{,}096 \\
+2 & 4 & 8 & 76 & 4{,}096 & 262{,}144 \\
+3 & 3 & 9 & 45 & 576 & 46{,}656 \\
+3 & 4 & 27 & 344 & 13{,}824 & 10{,}077{,}696 \\
+\textbf{4} & \textbf{3} & \textbf{16} & \textbf{84} (v1: \sout{86}$^*$) & \textbf{1{,}024} & \textbf{262{,}144} \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^*$Retracted Version~1 illustrative value; exact unrooted count is $28$, rooted count $3\times 28 = 84$.} \\
+\end{tabular}
+\end{table}
+
+\subsection{Exact Rational Peierls Thresholds and Version~1 Dichotomies}
+\begin{theorem}[Rational Peierls Polymer Contraction and 4D Explicit Witness]
+\label{thm:peierls}
+Let $C \ge 0$, $q \ge 0$, and $x \ge 0$ in $K$.
+\begin{enumerate}
+\item \emph{Uniform geometric ceiling and large-cluster tail:} Whenever $Cq < 1$, for all $N, n_0, M \in \N$,
+\[
+\sum_{n=1}^{N} (Cq)^n \;=\; \frac{Cq\bigl(1-(Cq)^N\bigr)}{1 - Cq} \;\le\; \frac{Cq}{1-Cq},
+\qquad
+\sum_{k=0}^{M-1} (Cq)^{n_0+k} \;\le\; \frac{(Cq)^{n_0}}{1-Cq}.
+\]
+\item \emph{Purely algebraic quadratic threshold:} If $q \le (1 + x + \tfrac{1}{2}x^2)^{-1}$ (valid for $q = e^{-x}$ at all $x = \beta\kappa \ge 0$) and $1 + x + \tfrac{1}{2}x^2 > C$, then $Cq < 1$ strictly.
+\item \emph{Explicit 4D witness:} For $C = (2d)^3 = 512$ ($d=4$) and $x \ge 32$, we have $1 + x + \tfrac{1}{2}x^2 \ge 545 > 512$, giving $512q \le \tfrac{512}{545} < 1$ and uniform connected-polymer sum ceiling $\tfrac{512}{33} < 16$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Follows from the exact telescoping identity $(1-r)\sum_{k=0}^{N-1} r^k = 1 - r^N$ and ordered-field inversion of $C < 1+x+\tfrac{1}{2}x^2$. (Lean: \leanid{geom_sum_exact_identity} through \leanid{peierls_rational_quadratic_threshold} and \leanid{four_dim_explicit_peierls_witness}.)
+\end{proof}
+
+\begin{theorem}[Formal Adjudication of Version~1's $\beta_{\mathrm{LF}}$ and $(M3)$ Dichotomies]
+\label{thm:beta_lf}
+\label{thm:harmonic_div}
+\label{thm:invsq_conv}
+Over any linearly ordered field $K$:
+\begin{enumerate}
+\item \emph{$\beta_{\mathrm{LF}}$ suppression dichotomy (v1 Remark~8.7):} With $c(\beta_{\mathrm{LF}}) = \frac{2}{1+\beta_{\mathrm{LF}}}$ and $p_0 = \frac{5}{2}$, the $O(1)$ reading $\beta_{\mathrm{LF}}=1$ yields $c(1)p_0 = p_0$, whereas the large-reference reading $\beta_{\mathrm{LF}}=100$ forces the first-order lower bound on $e^{-c p_0}$ to satisfy
+\[
+1 - c(100)\,p_0 \;=\; \frac{96}{101} \;>\; \frac{19}{20} \;=\; 0.95,
+\]
+confirming total collapse of large-field suppression under the large-reference reading.
+\item \emph{Harmonic divergence (v1 Remark~12.1 failure):} For all $k \in \N$, $H_{2^k} := \sum_{j=1}^{2^k} \frac{1}{j} \ge 1 + \frac{k}{2}$, refuting Version~1's unconditional $(M3)$ summability claim at $\theta_0 = 1, A_0 \le 1$ (and all $\theta_0 < 1$).
+\item \emph{Inverse-square convergence witness:} For all $N \ge 1$, $S_2(N) := \sum_{j=1}^N \frac{1}{j^2} \le 2 - \frac{1}{N} < 2$, confirming summability in the $A_0 \ge 2$ regime.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) is the exact identity $\frac{96}{101} - \frac{19}{20} = \frac{1}{2020} > 0$. Part~(2) groups dyadic blocks of $2^k$ terms each bounded below by $(2^{k+1})^{-1}$. Part~(3) telescopes $\frac{1}{(m+2)^2} \le \frac{1}{(m+1)(m+2)} = \frac{1}{m+1}-\frac{1}{m+2}$. (Lean: \leanid{beta_LF_suppression_dichotomy}, \leanid{harmonic_dyadic_divergence_lower_bound}, \leanid{inverse_square_telescoping_bound}.)
+\end{proof}
+
+\section{Sharp Structural Obstructions and End-to-End Finite-Lattice Synthesis}
+
+We establish two sharp no-go obstructions delineating the exact boundaries of the finite-lattice package, together with the UV-vs.-IR direction-of-limit asymmetry.
+
+\subsection{Obstruction 1: Pure-Gauge Oscillation Obstruction}
+\begin{theorem}[Abelian and Non-Abelian Pure-Gauge Oscillation Obstruction]
+\label{thm:pure_gauge_obs}
+\leavevmode
+\begin{enumerate}
+\item \emph{Abelian 2D/3D zero-curvature blow-up:} On any finite rectangle $R_{m_1,m_2}$ ($m_1,m_2 \ge 1$), the pure-gauge spike $A^{(M)} = d g^{(M)}$ with $g^{(M)}(0,0) = M$ and $0$ elsewhere satisfies $F_{12}(A^{(M)}) \equiv 0$ identically on every plaquette, yet $|A_x^{(M)}(0,0)| = |M|$ and $|A_x^{(M)}(0,0) - A_x^{(M)}(0,1)| = |M|$. Consequently, for \emph{every} proposed constant $C_{\mathrm{unfixed}} \in K$, there exists a flat field $A$ ($F_{\max}=0$) violating $|A_x(0,0)| \le C_{\mathrm{unfixed}} F_{\max}$. The same holds in 3D ($F_{12}=F_{13}=F_{23}\equiv 0$, $|A_x(0,0,0)|=|M|$).
+\item \emph{Non-abelian pure-gauge obstruction:} In \emph{any} gauge group $G$ with bi-invariant distance $\dist$ and any $h \in G$, the pure-gauge configuration $U = 1^g$ with $g(0,0)=h$ and $1$ elsewhere has trivial plaquette holonomy $\dist(P(U)(x,y)) = 0$ everywhere, yet link distance $\dist(U_x(0,0)) = \dist(h)$.
+\item \emph{Sharp contrast (axial-gauge annihilation):} Applying Theorem~\ref{thm:axial_abelian}'s or Theorem~\ref{thm:nonabelian_axial}'s complete axial spanning-tree transformation annihilates every pure-gauge spike identically ($A^g \equiv 0$, $\dist(U^g) \le 0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Flatness follows immediately from gauge invariance of $F_p$ (and $\dist(P_p)$) applied to the zero/identity field, while evaluating the gauge transform at the origin link yields $-M$ (respectively $h$). Applying axial-gauge reconstruction then sums identically zero plaquettes, annihilating every link. (Lean: \leanid{pure_gauge_2D_zero_curvature_arbitrary_amplitude} through \leanid{nonabelian_pure_gauge_obstruction}; illustrated in Figure~\ref{fig:axial_obstruction}.)
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_axial_gauge_coercivity_and_obstruction.pdf}
+\caption{Axial-gauge spanning-tree geometry and pure-gauge obstruction. (a)~Complete 2D axial spanning tree (blue solid links fixed to $0$ or $\mathbf{1}$) reconstructing non-tree horizontal links (orange/red) by summing enclosed plaquettes. (b)~Exact sharp coercivity scaling $(d-1)(L-1)$ across $d=2,3,4$ vs.\ the unfixed pure-gauge spike ($F_p \equiv 0$, $\max|A_e| = M \to \infty$) and its exact annihilation by axial gauge fixing.}
+\label{fig:axial_obstruction}
+\end{figure}
+
+\subsection{Obstruction 2: Entropy-Dominated Breakdown and UV-vs.-IR Asymmetry}
+\begin{theorem}[Entropy-Dominated Breakdown and Direction-of-Limit Asymmetry]
+\label{thm:entropy_breakdown}
+\label{thm:uv_ir}
+\label{thm:fsum_div}
+Over any linearly ordered field $K$:
+\begin{enumerate}
+\item \emph{Linear breakdown at monotone threshold:} Using the constructively proved monotone-animal lower bound $a_d(n) \ge d^{n-1}$ (Theorem~\ref{thm:animals3}(2)), whenever $q > 0$ satisfies $d q \ge 1$,
+\[
+\sum_{n=1}^{N} d^{n-1} q^n \;\ge\; q N \qquad (\forall N \in \N).
+\]
+In particular, in $d=4$ at $q = \tfrac{1}{4}$ ($\beta\kappa \le \ln 4$), the partial polymer weight sum is at least $N/4$ and diverges unconditionally.
+\item \emph{Exponential breakdown above threshold:} Whenever $d q = 1 + \delta$ with $\delta > 0$, the $N$-th cluster term alone satisfies $d^N q^{N+1} = q(1+\delta)^N \ge q(1 + N\delta)$, proving exponential blow-up.
+\item \emph{UV-vs.-IR direction-of-limit asymmetry (v1 Remark~10.4):} For blocking ratio $L \ge 2$ and irrelevance exponent $p \ge 1$, the factor $\rho(N,k) := (L^p)^{-(N-k)}$ equals $1$ identically at the physical scale $k = N$ (zero IR damping) while decaying geometrically by $(L^p)^{-1}$ per step toward the UV cutoff $k=0$.
+\item \emph{Continuum-direction \texttt{F-SUM} divergence:} For any $c > 0$, $\sum_{j=1}^{2^k} c/j \ge c(1 + k/2) \to \infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) rewrites $d^{n-1}q^n = q(dq)^{n-1} \ge q$. Part~(2) applies the exact Bernoulli inequality $(1+\delta)^N \ge 1 + N\delta$ (Lean: \leanid{bernoulli_inequality_nonneg}). Part~(3) follows from $N-N=0$ and $(L^p)^{-(N-k)} = (L^p)^{-1}(L^p)^{-(N-(k+1))}$. Part~(4) scales Theorem~\ref{thm:harmonic_div}(2) by $c > 0$. (Lean: \leanid{entropy_dominated_breakdown_linear} through \leanid{continuum_direction_fsum_divergence}; Figure~\ref{fig:peierls_m3}.)
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_peierls_entropy_and_m3_phase_diagram.pdf}
+\caption{Peierls contraction vs.\ entropy breakdown and Version~1 dichotomies. (a)~4D Peierls contraction at $x=32, C=512$ ($r=512/545$, ceiling $512/33$) contrasted against exact linear ($q=1/4$) and exponential ($q=1/3$) entropy-dominated breakdown using the proved monotone-animal bound $a_4(n) \ge 4^{n-1}$. (b)~Exact harmonic divergence $H_{2^k} \ge 1 + k/2$ vs.\ inverse-square telescoping convergence $S_2(2^k) \le 2 - 2^{-k}$, with the $\beta_{\mathrm{LF}}=100$ collapse annotation ($96/101 > 0.95$).}
+\label{fig:peierls_m3}
+\end{figure}
+
+\subsection{End-to-End Finite-Lattice Synthesis}
+Combining Modules~1--4 yields two unified finite-lattice closure theorems (Lean: \leanid{finite_cube_axial_curvature_to_oscillation_package} and \leanid{finite_lattice_balaban_dimock_closure_package}):
+\begin{enumerate}
+\item On any finite 2D block cube with $|F_{12}(A)| \le F_{\max}$, complete axial gauge simultaneously preserves $F_{12}$, annihilates all tree links, bounds every link by $m_2 F_{\max}$, bounds every link-to-link oscillation by $2 m_2 F_{\max}$, and enforces exact column $\ell^2$ coercivity $\tfrac{m_2(m_2+1)}{2}$.
+\item On any finite block lattice with orthogonal partition of unity $s_b+\ell_b=1$, $s_b\ell_b=0$, and rational Peierls parameters $q \le (1+x+\tfrac{1}{2}x^2)^{-1}$ with $1+x+\tfrac{1}{2}x^2 > C$, the partition of unity, orthogonality, contraction $Cq < 1$, and uniform polymer-sum ceiling $\frac{Cq}{1-Cq}$ hold simultaneously without any continuum or infinite-volume assumption.
+\end{enumerate}
+
+\section{Formal Verification Architecture and Reproducibility}
+
+Every theorem in Sections~2--5 is independently verified by two orthogonal zero-approximation pipelines in the public MIT repository \url{https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2} (tag~\texttt{v1.0.0}):
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{One-to-one mapping between manuscript sections, standalone zero-Mathlib Lean~4.36.0 modules (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 66 audited declarations), and AST-audited zero-float SymPy/pytest suites.}
+\label{tab:verification_map}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{4.8cm} c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Sec.} & \textbf{Lean~4.36.0 Module} & \textbf{Thms} & \textbf{Zero-Float SymPy / Pytest Mirror} \\
+\midrule
+\S 2 & \leanid{SmallLargePolymerPartition.lean} & 13 & Suite~1: symbolic $n=4$ expansion, 64/64 $2\times 3$ grid component factorizations, $P_5$ Gruber--Kunz recursion, Mayer/Bonferroni sandwich. \\
+\S 3 & \leanid{DiscreteCubeOscillation.lean} & 14 & Suite~2: 12 linear-ramp attainments ($d=1..4, L=2..4$), exact Neumann spectra ($P_2,P_3,P_4, Q_{2,2}, Q_{2,3}, Q_{3,2}$), $L=4$ rational bracket $[\frac{7}{12}, \frac{10}{17}]$. \\
+\S 4 & \leanid{AxialGaugeTreeCoercivity.lean} & 14 & Suite~3: 2D ($3\times 3$) \& 3D ($2^3$) abelian reconstruction + Bianchi identity, exact rational Pythagorean-quadruple $\mathrm{SU}(2)$ non-abelian holonomy coercivity. \\
+\S 5 & \leanid{PeierlsEntropyThresholds.lean} & 13 & Suite~4: brute-force BFS animal counts ($a_4(3)=84 \neq 86$), 4D $r=512/545$ ceiling $512/33$, $\beta_{\mathrm{LF}}=100$ ($96/101>19/20$), harmonic vs.\ $S_2$. \\
+\S 6 & \leanid{SharpObstructionsAndBoundary.lean} & 12 & Suite~5: 2D pure-gauge spike ($M=1000$) + axial annihilation, 4D entropy breakdown at $q=1/4, 1/3$, UV-vs.-IR ratio at $N=8$. \\
+\midrule
+\textbf{Total} & \leanid{AuditAxioms.lean} (all 5 modules) & \textbf{66} & \textbf{AST zero-float guard (0 violations) + 7/7 \texttt{pytest -W error}}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reproducibility Commands.}
+Running \leanid{lake build && lake env lean lean/AuditAxioms.lean} under Lean~4.36.0 builds all 66 headline declarations with \leanid{-DwarningAsError=true} and confirms axiom dependence strictly within \leanid{[propext, Classical.choice, Quot.sound]} (with \leanid{nonabelian_axial_gauge_tree_fixing} depending on zero axioms). Running \leanid{python3 src/verify_zero_float.py && pytest -v -W error tests/} executes the AST zero-float guard and all 5 exact rational/SymPy suites (7/7 tests passing), emitting \leanid{data/verification_summary.json}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
